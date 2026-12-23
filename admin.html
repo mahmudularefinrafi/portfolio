@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Admin | Mahmudul Arefin Rafi</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#050c18;color:#e8eef7}
+header{position:sticky;top:0;z-index:10;background:rgba(5,12,24,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.1);padding:14px 18px}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+h1{font-size:20px;margin:0}.sub{color:#93a5bd;font-size:13px;margin-top:4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button,.btn{background:rgba(255,255,255,.06);color:#e8eef7;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:#3a86ff}
+.publish{background:linear-gradient(135deg,#3a86ff,#9b7cff);border:0;color:#fff;padding:11px 20px}
+.dirty{color:#ffcf7d;font-size:13px;font-weight:700}.clean{color:#7ee2a8;font-size:13px;font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button.active{background:#3a86ff;border-color:#3a86ff;color:#fff}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:680px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:#a9bcd4;margin-bottom:10px}
+input,textarea,select{width:100%;margin-top:5px;background:#0a1526;color:#e8eef7;border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:10px;font:inherit;font-size:14px}
+textarea{min-height:74px;resize:vertical}
+input[type=checkbox]{width:auto;margin-right:8px}input[type=color]{height:42px;padding:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.item-head strong{font-size:14px}
+.small{padding:6px 10px;font-size:12px}.danger{color:#ff9c9c}
+#status{white-space:pre-wrap;font-size:13px;margin-top:12px;line-height:1.6}
+.note{color:#93a5bd;font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<header><div style="max-width:980px;margin:0 auto">
+<h1>R. Portfolio Admin</h1>
+<div class="sub">Edit anything, then Publish. Visitors see changes in about 1 minute. Draft auto-saves in this browser.</div>
+<div class="bar">
+<button class="publish" id="publishBtn">Publish</button>
+<a class="btn" href="index.html" target="_blank" rel="noopener">View site</a>
+<button id="exportBtn">Export JSON</button>
+<label class="btn" style="margin:0">Import JSON<input type="file" id="importFile" accept=".json" hidden></label>
+<button id="resetBtn">Reset draft</button>
+<span id="dirtyState" class="clean">Saved</span>
+</div>
+<div class="bar">
+<input id="tokenInput" type="password" placeholder="GitHub token (only needed to Publish)" style="max-width:420px;margin:0" autocomplete="off">
+<button id="saveTokenBtn">Save token</button>
+<button id="logoutBtn">Logout</button>
+<span class="note" id="tokenState"></span>
+</div>
+<div id="status" aria-live="polite"></div>
+</div></header>
+<main class="wrap">
+<nav class="tabs" id="tabs"></nav>
+<section id="panel"></section>
+<p class="note">Token: GitHub Settings → Developer settings → Fine-grained tokens → Generate new token → Repository access: only <b>mahmudularefinrafi/portfolio</b> → Permissions: <b>Contents: Read and write</b>. The token stays only in this browser (localStorage), never in the site code. Anyone can open this admin page, but without your token nobody can publish.</p>
+</main>
+<script>
+'use strict';
+const REPO='mahmudularefinrafi/portfolio',FILE='content.json';
+let data=null,tab='Hero',dirty=false;
+const $=s=>document.querySelector(s);
+function markDirty(){dirty=true;$('#dirtyState').textContent='Unsaved changes';$('#dirtyState').className='dirty';
+ try{localStorage.setItem('portfolio-admin-draft',JSON.stringify(data));}catch(e){}}
+function markClean(msg){dirty=false;$('#dirtyState').textContent=msg||'Saved';$('#dirtyState').className='clean';}
+function status(msg){$('#status').textContent=msg;}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function field(label,obj,key,opts={}){
+ const wrap=el('label',null,label);
+ let input;
+ if(opts.type==='textarea'){input=el('textarea');}
+ else if(opts.type==='select'){input=el('select');(opts.options||[]).forEach(o=>{const op=el('option',null,o[1]);op.value=o[0];input.appendChild(op);});}
+ else{input=el('input');input.type=opts.type||'text';}
+ if(opts.type==='checkbox'){input.checked=!!obj[key];input.addEventListener('change',()=>{obj[key]=input.checked;markDirty();});wrap.prepend(input);return wrap;}
+ input.value=obj[key]??'';
+ input.addEventListener('input',()=>{obj[key]=opts.number?input.value:input.value;markDirty();});
+ wrap.appendChild(input);return wrap;
+}
+function biFields(parent,obj,enKey,bnKey,label){
+ const g=el('div','grid');g.append(field(label+' (EN)',obj,enKey),field(label+' (BN)',obj,bnKey));parent.appendChild(g);
+}
+function listEditor(parent,title,arr,renderItem,blank,addLabel){
+ const head=el('div','row');const h=el('h3',null,title);h.style.marginRight='auto';head.appendChild(h);
+ const add=el('button','small',addLabel||'+ Add');add.onclick=()=>{arr.push(blank());markDirty();render();};head.appendChild(add);parent.appendChild(head);
+ arr.forEach((item,i)=>{
+  const card=el('div','card');
+  const ih=el('div','item-head');
+  ih.appendChild(el('strong',null,(item.titleEn||item.title||item.name||title)+' '+(i+1)));
+  const btns=el('div','row');
+  const up=el('button','small','Up');up.onclick=()=>{if(i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];markDirty();render();}};
+  const down=el('button','small','Down');down.onclick=()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];markDirty();render();}};
+  const del=el('button','small danger','Delete');del.onclick=()=>{if(confirm('Delete this item?')){arr.splice(i,1);markDirty();render();}};
+  btns.append(up,down,del);ih.appendChild(btns);card.appendChild(ih);
+  renderItem(card,item,i);parent.appendChild(card);
+ });
+}
+function linesField(label,obj,key){
+ const wrap=el('label',null,label);const ta=el('textarea');
+ ta.value=(obj[key]||[]).map(i=>i.en+(i.bn&&i.bn!==i.en?' | '+i.bn:'')).join('\n');
+ ta.addEventListener('input',()=>{obj[key]=ta.value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const p=s.split('|').map(x=>x.trim());return{en:p[0],bn:p[1]||p[0]};});markDirty();});
+ wrap.appendChild(ta);return wrap;
+}
+const TABS={
+Hero(p){
+ const c=el('div','card');c.appendChild(el('h3',null,'Hero'));
+ c.appendChild(field('Show internship badge',data.hero,'badgeOn',{type:'checkbox'}));
+ biFields(c,data.hero,'badgeEn','badgeBn','Badge text');
+ biFields(c,data.hero,'helloEn','helloBn','Hello line');
+ c.appendChild(field('Name',data.hero,'name'));
+ biFields(c,data.hero,'roleEn','roleBn','Role line');
+ biFields(c,data.hero,'taglineEn','taglineBn','Tagline');
+ p.appendChild(c);
+ listEditor(p,'Hero buttons',data.hero.buttons,(card,b)=>{biFields(card,b,'labelEn','labelBn','Label');card.appendChild(field('Link',b,'link'));},()=>({labelEn:'Button',labelBn:'বাটন',link:'#'}),'+ Add button');
+ listEditor(p,'Stats',data.stats,(card,s)=>{card.appendChild(field('Number',s,'number'));biFields(card,s,'labelEn','labelBn','Label');},()=>({number:'0',labelEn:'Label',labelBn:'লেবেল'}),'+ Add stat');
+ listEditor(p,'Featured projects (home)',data.featured,(card,f)=>{card.appendChild(field('Title',f,'title'));card.appendChild(field('Tag',f,'tag'));biFields(card,f,'descEn','descBn','Description');card.appendChild(field('Link',f,'link'));},()=>({title:'New Project',tag:'WEB APP',descEn:'',descBn:'',link:''}),'+ Add featured');
+ listEditor(p,'Destination cards (home)',data.destination,(card,d)=>{biFields(card,d,'titleEn','titleBn','Title');biFields(card,d,'descEn','descBn','Description');card.appendChild(field('Link',d,'link'));biFields(card,d,'ctaEn','ctaBn','Button text');},()=>({titleEn:'New Card',titleBn:'নতুন কার্ড',descEn:'',descBn:'',link:'index.html',ctaEn:'Learn more ↗',ctaBn:'দেখুন ↗'}),'+ Add card');
+ const hd=el('div','card');hd.appendChild(el('h3',null,'Section headings (home)'));
+ ['featured','destination'].forEach(k=>{hd.appendChild(el('strong',null,k));biFields(hd,data.headings[k],'kickerEn','kickerBn','Kicker');biFields(hd,data.headings[k],'titleEn','titleBn','Title');biFields(hd,data.headings[k],'subtitleEn','subtitleBn','Subtitle');});
+ p.appendChild(hd);
+},
+Projects(p){
+ listEditor(p,'Projects ('+data.projects.length+')',data.projects,(card,pr)=>{
+  biFields(card,pr,'titleEn','titleBn','Title');
+  biFields(card,pr,'descEn','descBn','Description');
+  const g=el('div','grid');
+  g.appendChild(field('Category',pr,'category',{type:'select',options:[['web-apps','Web Apps'],['community','Community'],['tools','Tools'],['books','Books']]}));
+  g.appendChild(field('Preview type',pr,'preview',{type:'select',options:[['screenshot','Screenshot'],['minimal-book','Minimal book cover']]}));
+  card.appendChild(g);
+  const tagsWrap=el('label',null,'Tags (comma separated)');const ti=el('input');ti.value=(pr.tags||[]).join(', ');
+  ti.addEventListener('input',()=>{pr.tags=ti.value.split(',').map(s=>s.trim()).filter(Boolean);markDirty();});
+  tagsWrap.appendChild(ti);card.appendChild(tagsWrap);
+  card.appendChild(field('Link',pr,'link'));
+  card.appendChild(field('Book cover title (minimal-book only)',pr,'bookTitle'));
+  card.appendChild(field('Gradient class (screenshot fallback)',pr,'gradient'));
+ },()=>({id:'project-'+Date.now(),titleEn:'New Project',titleBn:'নতুন প্রজেক্ট',descEn:'',descBn:'',category:'web-apps',tags:[],link:'',preview:'screenshot',bookTitle:'',gradient:'gradient-budget',github:''}),'+ Add project');
+},
+Books(p){
+ listEditor(p,'Books ('+data.books.length+')',data.books,(card,b)=>{
+  card.appendChild(field('Title',b,'title'));
+  card.appendChild(field('Status',b,'status',{type:'select',options:[['available','Available to Read'],['coming-soon','Coming Soon']]}));
+  biFields(card,b,'descEn','descBn','Description');
+  card.appendChild(field('Read link (empty = no link)',b,'link'));
+  biFields(card,b,'badgeEn','badgeBn','Cover badge');
+  const g=el('div','grid');g.append(field('Cover kicker',b,'kicker'),field('Cover subtitle',b,'subtitle'));card.appendChild(g);
+  card.appendChild(field('Cover title',b,'coverTitle'));
+  card.appendChild(field('Cover class',b,'coverClass'));
+  biFields(card,b,'buttonEn','buttonBn','Button label');
+ },()=>({title:'নতুন বই',status:'coming-soon',descEn:'',descBn:'',link:'',badgeEn:'COMING SOON',badgeBn:'শীঘ্রই আসছে',kicker:'ডেমো প্রিভিউ',subtitle:'',coverClass:'cover-faith',buttonEn:'Coming Soon',buttonBn:'শীঘ্রই আসছে',coverTitle:'নতুন বই'}),'+ Add book');
+},
+Skills(p){
+ listEditor(p,'Skill cards',data.skills,(card,s)=>{biFields(card,s,'titleEn','titleBn','Card title');card.appendChild(linesField('Items, one per line: EN | BN',s,'items'));},
+ ()=>({titleEn:'New Skill',titleBn:'নতুন দক্ষতা',items:[{en:'Item',bn:'আইটেম'}]}),'+ Add skill card');
+},
+Education(p){
+ listEditor(p,'Education',data.education,(card,e)=>{
+  biFields(card,e,'badgeEn','badgeBn','Badge / period');
+  biFields(card,e,'titleEn','titleBn','Title');
+  biFields(card,e,'institutionEn','institutionBn','Institution');
+  biFields(card,e,'descEn','descBn','Description');
+  card.appendChild(linesField('Tags, one per line: EN | BN',e,'tags'));
+ },()=>({badgeEn:'',badgeBn:'',titleEn:'New Education',titleBn:'',institutionEn:'',institutionBn:'',descEn:'',descBn:'',tags:[]}),'+ Add education');
+},
+About(p){
+ listEditor(p,'About paragraphs',data.about.paragraphs,(card,para)=>{
+  const g=el('div','grid');
+  const mk=(label,key)=>{const w=el('label',null,label);const ta=el('textarea');ta.value=para[key]||'';ta.addEventListener('input',()=>{para[key]=ta.value;markDirty();});w.appendChild(ta);return w;};
+  g.append(mk('Paragraph (EN)','en'),mk('Paragraph (BN)','bn'));card.appendChild(g);
+ },()=>({en:'',bn:''}),'+ Add paragraph');
+ listEditor(p,'About facts',data.about.facts,(card,f)=>{biFields(card,f,'labelEn','labelBn','Label');biFields(card,f,'valueEn','valueBn','Value');},
+ ()=>({labelEn:'Label',labelBn:'লেবেল',valueEn:'Value',valueBn:'মান'}),'+ Add fact');
+},
+'Contact & Site'(p){
+ const c=el('div','card');c.appendChild(el('h3',null,'Contact & social'));
+ biFields(c,data.contact,'introEn','introBn','Contact intro');
+ ['email','github','linkedin','instagram','facebook'].forEach(k=>c.appendChild(field(k[0].toUpperCase()+k.slice(1),data.contact,k)));
+ p.appendChild(c);
+ const f=el('div','card');f.appendChild(el('h3',null,'Footer'));
+ biFields(f,data.footer,'lineEn','lineBn','Footer short line');p.appendChild(f);
+ const s=el('div','card');s.appendChild(el('h3',null,'Site settings'));
+ s.appendChild(field('Profile photo URL',data.site,'photoUrl'));
+ s.appendChild(field('CV download link',data.site,'cvLink'));
+ s.appendChild(field('Logo name',data.site,'logoName'));
+ biFields(s,data.site,'logoSubtitleEn','logoSubtitleBn','Logo subtitle');
+ const acc=el('div','grid');
+ acc.appendChild(field('Accent color (picker)',data.site,'accent',{type:'color'}));
+ acc.appendChild(field('Accent color (hex, empty = default)',data.site,'accent'));
+ s.appendChild(acc);
+ s.appendChild(field('Contact form recipient note (admin only)',data.site,'formRecipientNote',{type:'textarea'}));
+ p.appendChild(s);
+ const sec=el('div','card');sec.appendChild(el('h3',null,'Home sections show/hide'));
+ [['badge','Internship badge'],['stats','Stats bar'],['featured','Featured projects'],['destination','Choose Your Destination']].forEach(([k,label])=>sec.appendChild(field(label,data.site.sections,k,{type:'checkbox'})));
+ p.appendChild(sec);
+ const nav=el('div','card');nav.appendChild(el('h3',null,'Header nav labels'));
+ data.site.navLabels.forEach((n,i)=>biFields(nav,n,'en','bn','Nav '+(i+1)));
+ p.appendChild(nav);
+ const ph=el('div','card');ph.appendChild(el('h3',null,'Page section headings'));
+ ['about','skills','education','projects','books','contact'].forEach(k=>{ph.appendChild(el('strong',null,k+'.html'));biFields(ph,data.headings[k],'kickerEn','kickerBn','Kicker');biFields(ph,data.headings[k],'titleEn','titleBn','Title');biFields(ph,data.headings[k],'subtitleEn','subtitleBn','Subtitle');});
+ ph.appendChild(el('strong',null,'Books sub-headings'));
+ ['available','comingSoon'].forEach(k=>{biFields(ph,data.booksHeadings[k],'titleEn','titleBn',k+' title');biFields(ph,data.booksHeadings[k],'subtitleEn','subtitleBn',k+' subtitle');});
+ p.appendChild(ph);
+ const meta=el('div','card');meta.appendChild(el('h3',null,'Page titles & meta descriptions'));
+ Object.keys(data.site.pages).forEach(k=>{
+  meta.appendChild(el('strong',null,k+'.html'));
+  meta.appendChild(field('Title',data.site.pages[k],'title'));
+  meta.appendChild(field('Meta description',data.site.pages[k],'description',{type:'textarea'}));
+ });
+ p.appendChild(meta);
+}
+};
+function render(){
+ const tabs=$('#tabs');tabs.innerHTML='';
+ Object.keys(TABS).forEach(name=>{const b=el('button',name===tab?'active':'',name);b.onclick=()=>{tab=name;render();};tabs.appendChild(b);});
+ const panel=$('#panel');panel.innerHTML='';TABS[tab](panel);
+}
+function tokenState(){$('#tokenState').textContent=localStorage.getItem('portfolio-admin-token')?'Token saved in this browser.':'No token saved.';}
+$('#saveTokenBtn').onclick=()=>{const v=$('#tokenInput').value.trim();if(!v){status('Paste a token first.');return;}localStorage.setItem('portfolio-admin-token',v);$('#tokenInput').value='';tokenState();status('Token saved in this browser only.');};
+$('#logoutBtn').onclick=()=>{localStorage.removeItem('portfolio-admin-token');tokenState();status('Logged out. Token removed from this browser.');};
+$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='content.json';a.click();};
+$('#importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{data=JSON.parse(t);markDirty();render();status('Imported. Review, then Publish.');}catch(err){status('Import failed: invalid JSON.');}});});
+$('#resetBtn').onclick=()=>{if(confirm('Discard local draft and reload published content?')){localStorage.removeItem('portfolio-admin-draft');location.reload();}};
+function b64(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
+$('#publishBtn').onclick=async()=>{
+ const token=localStorage.getItem('portfolio-admin-token');
+ if(!token){status('Publish needs your GitHub token. Paste it above and Save token first.');return;}
+ status('Publishing...');
+ try{
+  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+  const get=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+FILE,{headers});
+  if(!get.ok)throw new Error('Could not read current content.json (HTTP '+get.status+'). Check token repo access and Contents permission.');
+  const cur=await get.json();
+  const put=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+FILE,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},
+   body:JSON.stringify({message:'Update portfolio content via admin panel',content:b64(JSON.stringify(data,null,2)+'\n'),sha:cur.sha,branch:'main'})});
+  if(!put.ok){const e=await put.json().catch(()=>({}));throw new Error('Publish failed (HTTP '+put.status+'). '+(e.message||'Check token permission: Contents read/write on portfolio repo only.'));}
+  localStorage.removeItem('portfolio-admin-draft');markClean('Published');
+  status('Published successfully. GitHub Pages usually updates in about 1 minute. Then refresh the site.');
+ }catch(err){status(String(err.message||err));}
+};
+async function init(){
+ tokenState();
+ const draft=localStorage.getItem('portfolio-admin-draft');
+ try{
+  const r=await fetch('content.json?v='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('load');
+  const published=await r.json();
+  if(draft){try{data=JSON.parse(draft);status('Loaded your local draft (not published yet). Reset draft to go back to published content.');markDirty();}catch(e){data=published;}}
+  else data=published;
+ }catch(e){status('Could not load content.json. Check connection and refresh.');return;}
+ render();
+}
+init();
+</script>
+</body>
+</html>

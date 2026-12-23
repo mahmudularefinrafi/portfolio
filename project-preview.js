@@ -30,8 +30,10 @@ const style=document.createElement('style');style.textContent=`
 @media(max-width:680px){#projects .project-image.live-preview{height:auto!important;min-height:0!important;aspect-ratio:16/9!important}#projects .project-preview-actions{padding:0 14px 14px}}
 `;document.head.appendChild(style);
 
-if(grid){
-grid.querySelectorAll('.project-card').forEach(card=>{
+function initPreviews(){
+const grid2=document.querySelector('#projects .projects-container');
+if(grid2){
+grid2.querySelectorAll('.project-card:not([data-preview-done])').forEach(card=>{card.dataset.previewDone='1';
  const live=card.querySelector('a.project-link');
  const image=card.querySelector('.project-image');
  if(!image)return;
@@ -73,7 +75,7 @@ grid.querySelectorAll('.project-card').forEach(card=>{
 /* HOMEPAGE: show real website screenshots on featured project cards. */
 const featuredGrid=document.querySelector('#featured-projects .featured-grid');
 if(featuredGrid){
- const featuredStyle=document.createElement('style');
+ const featuredStyle=document.createElement('style');if(!document.getElementById('featured-preview-style')){featuredStyle.id='featured-preview-style';
  featuredStyle.textContent=`
  #featured-projects .featured-card{overflow:hidden;padding:0;gap:0}
  #featured-projects .featured-preview{position:relative;width:100%;height:auto;min-height:0;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#101d39,#292052);border-bottom:1px solid rgba(150,190,255,.16)}
@@ -89,8 +91,8 @@ if(featuredGrid){
  @media(max-width:540px){#featured-projects .featured-preview{height:auto;min-height:0;aspect-ratio:16/9}#featured-projects .featured-content{padding:19px}}
  @media(prefers-reduced-motion:reduce){#featured-projects .featured-preview img,#featured-projects .featured-link{transition:none}}
  `;
- document.head.appendChild(featuredStyle);
- featuredGrid.querySelectorAll('.featured-card').forEach(card=>{
+ document.head.appendChild(featuredStyle);}
+ featuredGrid.querySelectorAll('.featured-card:not([data-preview-done])').forEach(card=>{card.dataset.previewDone='1';
   const link=card.querySelector('.featured-link');
   if(!link)return;
   const url=link.href;
@@ -116,7 +118,7 @@ if(featuredGrid){
 /* BOOKS: real website thumbnails, centered CTA, and whole-card navigation */
 const bookGrids=document.querySelectorAll('#books .projects-container');
 if(bookGrids.length){
- const bookStyle=document.createElement('style');
+ const bookStyle=document.createElement('style');if(!document.getElementById('book-preview-style')){bookStyle.id='book-preview-style';
  bookStyle.textContent=`
  #books .project-card{position:relative;display:flex;flex-direction:column;min-height:100%;cursor:pointer;border:1px solid rgba(133,177,255,.24);background:linear-gradient(145deg,rgba(18,29,54,.92),rgba(8,13,27,.94));box-shadow:0 18px 45px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .3s,border-color .3s,box-shadow .3s}
  #books .project-card:hover{transform:translateY(-8px);border-color:rgba(100,190,255,.68);box-shadow:0 24px 65px rgba(30,110,220,.17),0 0 0 1px rgba(100,190,255,.12)}
@@ -149,8 +151,8 @@ if(bookGrids.length){
  @media(max-width:680px){#books .project-image.book-live-preview{height:auto!important;min-height:0!important;aspect-ratio:3/2!important}#books .project-card h3{padding:20px 18px 8px}#books .project-card p{padding:0 18px 16px}#books .project-card .project-link{width:calc(100% - 36px);margin:0 18px 18px;min-height:46px}}
  @media(prefers-reduced-motion:reduce){#books .project-card,#books .project-image.book-live-preview img,#books .project-card .project-link{transition:none}}
  `;
- document.head.appendChild(bookStyle);
- document.querySelectorAll('#books .project-card').forEach(card=>{
+ document.head.appendChild(bookStyle);}
+ document.querySelectorAll('#books .project-card:not([data-preview-done])').forEach(card=>{card.dataset.previewDone='1';
   const link=card.querySelector('a.project-link');
   const preview=card.querySelector('.project-image');
   if(!preview)return;
@@ -170,4 +172,7 @@ if(bookGrids.length){
  });
 }
 
+}
+window.__initPreviews=initPreviews;
+initPreviews();
 })();

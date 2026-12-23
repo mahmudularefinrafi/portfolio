@@ -1,0 +1,1021 @@
+{
+  "hero": {
+    "badgeOn": true,
+    "badgeEn": "Open to Internship",
+    "badgeBn": "ইন্টার্নশিপের জন্য উন্মুক্ত",
+    "helloEn": "Hello, I'm",
+    "helloBn": "হ্যালো, আমি",
+    "name": "Mahmudul Arefin Rafi",
+    "roleEn": "CSE Student | Aspiring Software Developer | Cyber Security Enthusiast",
+    "roleBn": "CSE শিক্ষার্থী | ভবিষ্যৎ সফটওয়্যার ডেভেলপার | সাইবার সিকিউরিটি অনুরাগী",
+    "taglineEn": "Building with code, learning with curiosity, and growing through technology.",
+    "taglineBn": "কোড দিয়ে তৈরি করছি, আগ্রহ নিয়ে শিখছি এবং প্রযুক্তির মাধ্যমে এগিয়ে যাচ্ছি।",
+    "buttons": [
+      {
+        "labelEn": "View Projects",
+        "labelBn": "প্রজেক্ট দেখুন",
+        "link": "projects.html"
+      },
+      {
+        "labelEn": "Contact Me",
+        "labelBn": "যোগাযোগ করুন",
+        "link": "contact.html"
+      },
+      {
+        "labelEn": "Download CV",
+        "labelBn": "CV ডাউনলোড",
+        "link": "cv.html"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "number": "23",
+      "labelEn": "Projects",
+      "labelBn": "প্রজেক্ট"
+    },
+    {
+      "number": "5",
+      "labelEn": "Book Manuscripts",
+      "labelBn": "বইয়ের পাণ্ডুলিপি"
+    },
+    {
+      "number": "2",
+      "labelEn": "Books Online",
+      "labelBn": "অনলাইনে বই"
+    }
+  ],
+  "featured": [
+    {
+      "title": "Pay Receipt",
+      "tag": "WEB APP",
+      "descEn": "A web tool for creating and managing payment receipts.",
+      "descBn": "পেমেন্ট রিসিপ্ট তৈরি ও পরিচালনার জন্য একটি ওয়েব টুল।",
+      "link": "https://payreceipt.netlify.app/"
+    },
+    {
+      "title": "Khilpara",
+      "tag": "COMMUNITY WEBSITE",
+      "descEn": "Community website for Khilpara Uttarpara Probashi Samajkalyan Sangstha, with social media post, official letter and speech generators.",
+      "descBn": "খিলপাড়া উত্তরপাড়া প্রবাসী সমাজকল্যাণ সংস্থার কমিউনিটি ওয়েবসাইট—সোশ্যাল মিডিয়া পোস্ট, অফিসিয়াল চিঠি ও ভাষণ জেনারেটরসহ।",
+      "link": "https://khilpara.netlify.app/"
+    }
+  ],
+  "projects": [
+    {
+      "id": "pay-receipt",
+      "titleEn": "Pay Receipt",
+      "titleBn": "Pay Receipt",
+      "descEn": "A web tool for creating and managing payment receipts.",
+      "descBn": "পেমেন্ট রিসিপ্ট তৈরি ও পরিচালনার জন্য একটি ওয়েব টুল।",
+      "category": "tools",
+      "tags": [
+        "Web Tool",
+        "JavaScript"
+      ],
+      "link": "https://payreceipt.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-budget",
+      "github": ""
+    },
+    {
+      "id": "khilpara",
+      "titleEn": "Khilpara",
+      "titleBn": "Khilpara",
+      "descEn": "Community website for Khilpara Uttarpara Probashi Samajkalyan Sangstha, with social media post, official letter and speech generators.",
+      "descBn": "খিলপাড়া উত্তরপাড়া প্রবাসী সমাজকল্যাণ সংস্থার কমিউনিটি ওয়েবসাইট—সোশ্যাল মিডিয়া পোস্ট, অফিসিয়াল চিঠি ও ভাষণ জেনারেটরসহ।",
+      "category": "community",
+      "tags": [
+        "Community Website",
+        "Generators"
+      ],
+      "link": "https://khilpara.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-islamic",
+      "github": ""
+    },
+    {
+      "id": "gpa-converter-app",
+      "titleEn": "GPA Converter App",
+      "titleBn": "GPA Converter App",
+      "descEn": "Convert marks into GPA easily using this app.",
+      "descBn": "এই অ্যাপ দিয়ে সহজে নম্বর থেকে GPA হিসাব করুন।",
+      "category": "tools",
+      "tags": [
+        "Calculator",
+        "JavaScript"
+      ],
+      "link": "https://gpa-converter-by-rafi.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-gpa",
+      "github": ""
+    },
+    {
+      "id": "islamic-hub-app",
+      "titleEn": "Islamic Hub App",
+      "titleBn": "Islamic Hub App",
+      "descEn": "Access Islamic content including prayers, Hadith, and more.",
+      "descBn": "নামাজ, হাদিসসহ ইসলামিক কনটেন্ট দেখুন।",
+      "category": "web-apps",
+      "tags": [
+        "Web App",
+        "Islamic Content"
+      ],
+      "link": "https://islamichub-rafi.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-islamic",
+      "github": ""
+    },
+    {
+      "id": "laksam-upazila-info",
+      "titleEn": "Laksam Upazila Info",
+      "titleBn": "Laksam Upazila Info",
+      "descEn": "An information-focused website for Laksam Upazila.",
+      "descBn": "লাকসাম উপজেলার তথ্যভিত্তিক ওয়েবসাইট।",
+      "category": "community",
+      "tags": [
+        "Info Website",
+        "Community"
+      ],
+      "link": "https://laksamupzilainfo.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-career",
+      "github": ""
+    },
+    {
+      "id": "item",
+      "titleEn": "অজানা শক্তির সন্ধানে বই",
+      "titleBn": "অজানা শক্তির সন্ধানে বই",
+      "descEn": "A personal book exploring the hidden mysteries of the human mind.",
+      "descBn": "মানবমনের অজানা রহস্য নিয়ে লেখা একটি ব্যক্তিগত বই।",
+      "category": "books",
+      "tags": [
+        "Book",
+        "Read Online"
+      ],
+      "link": "https://ojanashoktirsondhane.netlify.app/",
+      "preview": "minimal-book",
+      "bookTitle": "অজানা শক্তিরসন্ধানে",
+      "gradient": "gradient-budget",
+      "github": ""
+    },
+    {
+      "id": "birthday-wish-card",
+      "titleEn": "Birthday Wish Card",
+      "titleBn": "Birthday Wish Card",
+      "descEn": "An online birthday wish card generator for creating heartfelt wishes.",
+      "descBn": "আন্তরিক শুভেচ্ছা জানাতে অনলাইন জন্মদিনের কার্ড জেনারেটর।",
+      "category": "tools",
+      "tags": [
+        "Card Generator",
+        "JavaScript"
+      ],
+      "link": "https://birthdaywish-web.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-birthday",
+      "github": ""
+    },
+    {
+      "id": "blood-donation-app",
+      "titleEn": "Blood Donation App",
+      "titleBn": "Blood Donation App",
+      "descEn": "A user-friendly app for quick and easy blood donor discovery.",
+      "descBn": "দ্রুত ও সহজে রক্তদাতা খুঁজে পাওয়ার অ্যাপ।",
+      "category": "community",
+      "tags": [
+        "Web App",
+        "Donor Search"
+      ],
+      "link": "https://blooddonation-by-rafi.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-blood",
+      "github": ""
+    },
+    {
+      "id": "mytodo-app",
+      "titleEn": "MyToDo App",
+      "titleBn": "MyToDo App",
+      "descEn": "A simple task management app to organize daily tasks.",
+      "descBn": "দৈনন্দিন কাজ গোছানোর সহজ টাস্ক ম্যানেজমেন্ট অ্যাপ।",
+      "category": "web-apps",
+      "tags": [
+        "Web App",
+        "Task Manager"
+      ],
+      "link": "https://mahmudularefinrafi.github.io/my-to-do/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-budget",
+      "github": ""
+    },
+    {
+      "id": "study-planner-app",
+      "titleEn": "Study Planner App",
+      "titleBn": "Study Planner App",
+      "descEn": "Plan and track your study schedule effectively.",
+      "descBn": "কার্যকরভাবে পড়াশোনার রুটিন পরিকল্পনা ও ট্র্যাক করুন।",
+      "category": "web-apps",
+      "tags": [
+        "Web App",
+        "Planner"
+      ],
+      "link": "https://mahmudularefinrafi.github.io/study-planner/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-career",
+      "github": ""
+    },
+    {
+      "id": "budget-buddy-app",
+      "titleEn": "Budget Buddy App",
+      "titleBn": "Budget Buddy App",
+      "descEn": "Track income, expenses, and savings all in one place.",
+      "descBn": "এক জায়গায় আয়, খরচ ও সঞ্চয় ট্র্যাক করুন।",
+      "category": "web-apps",
+      "tags": [
+        "Web App",
+        "Finance Tracker"
+      ],
+      "link": "https://budget-buddy-by-rafi.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-budget",
+      "github": ""
+    },
+    {
+      "id": "daily-quotes-app",
+      "titleEn": "Daily Quotes App",
+      "titleBn": "Daily Quotes App",
+      "descEn": "Get daily motivational quotes right on your screen.",
+      "descBn": "প্রতিদিনের অনুপ্রেরণামূলক উক্তি সরাসরি স্ক্রিনে পান।",
+      "category": "web-apps",
+      "tags": [
+        "Web App",
+        "Quotes"
+      ],
+      "link": "https://mahmudularefinrafi.github.io/Daily-Quotes/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-wish",
+      "github": ""
+    },
+    {
+      "id": "career-booster-app",
+      "titleEn": "Career Booster App",
+      "titleBn": "Career Booster App",
+      "descEn": "A guide to boost your career with practical tips.",
+      "descBn": "বাস্তব টিপস দিয়ে ক্যারিয়ার এগিয়ে নেওয়ার গাইড।",
+      "category": "web-apps",
+      "tags": [
+        "Web App",
+        "Career Guide"
+      ],
+      "link": "https://career-booster.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-career",
+      "github": ""
+    },
+    {
+      "id": "career-tracker-app",
+      "titleEn": "Career Tracker App",
+      "titleBn": "Career Tracker App",
+      "descEn": "Track your academic and career progress over time.",
+      "descBn": "সময়ের সাথে একাডেমিক ও ক্যারিয়ার অগ্রগতি ট্র্যাক করুন।",
+      "category": "web-apps",
+      "tags": [
+        "Web App",
+        "Progress Tracker"
+      ],
+      "link": "https://career-tracker-by-rafi.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-tracker",
+      "github": ""
+    },
+    {
+      "id": "bangla-documents-generator",
+      "titleEn": "Bangla Documents Generator",
+      "titleBn": "Bangla Documents Generator",
+      "descEn": "Generate official Bangla documents easily online.",
+      "descBn": "অনলাইনে সহজে অফিসিয়াল বাংলা ডকুমেন্ট তৈরি করুন।",
+      "category": "tools",
+      "tags": [
+        "Document Generator",
+        "Bangla"
+      ],
+      "link": "https://doc-generator-by-rafi.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-docs",
+      "github": ""
+    },
+    {
+      "id": "fittrack-bd",
+      "titleEn": "FitTrack BD",
+      "titleBn": "FitTrack BD",
+      "descEn": "Track water intake, BMI, and daily fitness in one place.",
+      "descBn": "এক জায়গায় পানি পান, BMI ও দৈনন্দিন ফিটনেস ট্র্যাক করুন।",
+      "category": "web-apps",
+      "tags": [
+        "Web App",
+        "Fitness",
+        "BMI"
+      ],
+      "link": "https://fittrackbd-rafi.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-fit",
+      "github": ""
+    },
+    {
+      "id": "wishing-card-generator",
+      "titleEn": "Wishing Card Generator",
+      "titleBn": "Wishing Card Generator",
+      "descEn": "Create a wishing card for your favourite person.",
+      "descBn": "প্রিয় মানুষের জন্য শুভেচ্ছা কার্ড তৈরি করুন।",
+      "category": "tools",
+      "tags": [
+        "Card Generator",
+        "JavaScript"
+      ],
+      "link": "https://wishing-card-generator-by-rafi.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-wish",
+      "github": ""
+    },
+    {
+      "id": "ai-website-builder",
+      "titleEn": "AI Website Builder",
+      "titleBn": "AI Website Builder",
+      "descEn": "Create websites using AI, fast and easy.",
+      "descBn": "AI দিয়ে দ্রুত ও সহজে ওয়েবসাইট তৈরি করুন।",
+      "category": "tools",
+      "tags": [
+        "AI",
+        "Website Builder"
+      ],
+      "link": "https://ai-website-builder-422.created.app/rafi-ai-website-builder",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-ai",
+      "github": ""
+    },
+    {
+      "id": "eid-fit-check",
+      "titleEn": "Eid Fit Check",
+      "titleBn": "Eid Fit Check",
+      "descEn": "A simple Eid-focused outfit and style checking project.",
+      "descBn": "ঈদের পোশাক ও স্টাইল যাচাইয়ের সহজ প্রজেক্ট।",
+      "category": "tools",
+      "tags": [
+        "Web Tool",
+        "Style Check"
+      ],
+      "link": "https://eidfitcheck.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-fit",
+      "github": ""
+    },
+    {
+      "id": "note-by-rafi",
+      "titleEn": "Note by Rafi",
+      "titleBn": "Note by Rafi",
+      "descEn": "A lightweight notes project for writing and organizing personal notes.",
+      "descBn": "ব্যক্তিগত নোট লেখা ও গোছানোর হালকা প্রজেক্ট।",
+      "category": "web-apps",
+      "tags": [
+        "Web App",
+        "Notes"
+      ],
+      "link": "https://notebyrafi.netlify.app/",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-docs",
+      "github": ""
+    },
+    {
+      "id": "online-class-note-saver",
+      "titleEn": "Online Class Note Saver",
+      "titleBn": "Online Class Note Saver",
+      "descEn": "A project repository for organizing and saving online class notes.",
+      "descBn": "অনলাইন ক্লাস নোট গোছানো ও সংরক্ষণের প্রজেক্ট রিপোজিটরি।",
+      "category": "tools",
+      "tags": [
+        "GitHub Project",
+        "Notes"
+      ],
+      "link": "https://github.com/mahmudularefinrafi/Online-Class-Note-Saver",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-docs",
+      "github": ""
+    },
+    {
+      "id": "digital-diary",
+      "titleEn": "Digital Diary",
+      "titleBn": "Digital Diary",
+      "descEn": "A personal digital diary project for recording thoughts and daily entries.",
+      "descBn": "ভাবনা ও দৈনন্দিন লেখা রাখার ব্যক্তিগত ডিজিটাল ডায়েরি প্রজেক্ট।",
+      "category": "web-apps",
+      "tags": [
+        "GitHub Project",
+        "Diary"
+      ],
+      "link": "https://github.com/mahmudularefinrafi/Digital-Diary",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-tracker",
+      "github": ""
+    },
+    {
+      "id": "laksam-local-service",
+      "titleEn": "Laksam Local Service",
+      "titleBn": "Laksam Local Service",
+      "descEn": "A planned local service discovery and booking platform for Laksam.",
+      "descBn": "লাকসামের জন্য পরিকল্পিত স্থানীয় সার্ভিস খোঁজা ও বুকিং প্ল্যাটফর্ম।",
+      "category": "community",
+      "tags": [
+        "Local Services",
+        "Planned Platform"
+      ],
+      "link": "https://github.com/mahmudularefinrafi/Laksam-Local-Service",
+      "preview": "screenshot",
+      "bookTitle": "",
+      "gradient": "gradient-career",
+      "github": ""
+    }
+  ],
+  "books": [
+    {
+      "title": "সদ্য দ্বীনের পথে ফেরা",
+      "status": "available",
+      "descEn": "A Bengali guidebook about returning to faith and building a fresh start.",
+      "descBn": "দ্বীনের পথে নতুনভাবে শুরু করা, তওবা ও দৈনন্দিন জীবনে ভালো অভ্যাস গড়ার বাংলা গাইডবুক।",
+      "link": "books/soddo-diner-pothe-fera/",
+      "badgeEn": "READ ONLINE",
+      "badgeBn": "অনলাইনে পড়ুন",
+      "kicker": "একটি নতুন সূচনার গাইডবুক",
+      "subtitle": "ফিরে আসা • নতুন শুরু • আত্মশুদ্ধি",
+      "coverClass": "cover-faith",
+      "buttonEn": "Read Book ↗",
+      "buttonBn": "বই পড়ুন ↗",
+      "coverTitle": "সদ্য দ্বীনেরপথে ফেরা"
+    },
+    {
+      "title": "অজানা শক্তির সন্ধানে",
+      "status": "available",
+      "descEn": "A Bengali book exploring the hidden mysteries of the human mind.",
+      "descBn": "মানবমনের অজানা রহস্য ও অন্তর্নিহিত শক্তি নিয়ে লেখা একটি বাংলা বই।",
+      "link": "https://ojanashoktirsondhane.netlify.app/",
+      "badgeEn": "READ ONLINE",
+      "badgeBn": "অনলাইনে পড়ুন",
+      "kicker": "ডেমো প্রিভিউ",
+      "subtitle": "মানবমনের অজানা রহস্যের খোঁজে",
+      "coverClass": "cover-mind",
+      "buttonEn": "Read Book ↗",
+      "buttonBn": "বই পড়ুন ↗",
+      "coverTitle": "অজানা শক্তিরসন্ধানে"
+    },
+    {
+      "title": "স্ক্রিন অফ",
+      "status": "coming-soon",
+      "descEn": "Demo preview only — a Bengali manuscript on freedom from digital addiction. Not yet published.",
+      "descBn": "শুধু ডেমো প্রিভিউ—ডিজিটাল আসক্তি থেকে মুক্তি নিয়ে বাংলা পাণ্ডুলিপি। এখনো প্রকাশিত হয়নি।",
+      "link": "",
+      "badgeEn": "COMING SOON",
+      "badgeBn": "শীঘ্রই আসছে",
+      "kicker": "ডেমো প্রিভিউ",
+      "subtitle": "ডিজিটাল আসক্তি থেকে মুক্তি",
+      "coverClass": "cover-screen",
+      "buttonEn": "Coming Soon",
+      "buttonBn": "শীঘ্রই আসছে",
+      "coverTitle": "স্ক্রিন অফ"
+    },
+    {
+      "title": "ক্যাম্পাসের রাজনীতি",
+      "status": "coming-soon",
+      "descEn": "Demo preview only — a Bengali manuscript on student politics. Not yet published.",
+      "descBn": "শুধু ডেমো প্রিভিউ—ছাত্ররাজনীতি নিয়ে বাংলা পাণ্ডুলিপি। এখনো প্রকাশিত হয়নি।",
+      "link": "",
+      "badgeEn": "COMING SOON",
+      "badgeBn": "শীঘ্রই আসছে",
+      "kicker": "ডেমো প্রিভিউ",
+      "subtitle": "ছাত্ররাজনীতির ভেতরের গল্প",
+      "coverClass": "cover-campus",
+      "buttonEn": "Coming Soon",
+      "buttonBn": "শীঘ্রই আসছে",
+      "coverTitle": "ক্যাম্পাসেররাজনীতি"
+    },
+    {
+      "title": "নিজেকে গড়ো",
+      "status": "coming-soon",
+      "descEn": "Demo preview only — a Bengali manuscript on youth, faith and character building. Not yet published.",
+      "descBn": "শুধু ডেমো প্রিভিউ—তরুণদের ঈমান ও চরিত্র গঠন নিয়ে বাংলা পাণ্ডুলিপি। এখনো প্রকাশিত হয়নি।",
+      "link": "",
+      "badgeEn": "COMING SOON",
+      "badgeBn": "শীঘ্রই আসছে",
+      "kicker": "ডেমো প্রিভিউ",
+      "subtitle": "ঈমান ও চরিত্র গঠনের পথে",
+      "coverClass": "cover-self",
+      "buttonEn": "Coming Soon",
+      "buttonBn": "শীঘ্রই আসছে",
+      "coverTitle": "নিজেকে গড়ো"
+    },
+    {
+      "title": "শহীদ ওসমান হাদি",
+      "status": "coming-soon",
+      "descEn": "Demo preview only — a Bengali manuscript on Shaheed Sharif Osman Hadi. Not yet published.",
+      "descBn": "শুধু ডেমো প্রিভিউ—শহীদ শরীফ ওসমান হাদিকে নিয়ে বাংলা পাণ্ডুলিপি। এখনো প্রকাশিত হয়নি।",
+      "link": "",
+      "badgeEn": "COMING SOON",
+      "badgeBn": "শীঘ্রই আসছে",
+      "kicker": "ডেমো প্রিভিউ",
+      "subtitle": "এক প্রজন্মের শহীদের গল্প",
+      "coverClass": "cover-hadi",
+      "buttonEn": "Coming Soon",
+      "buttonBn": "শীঘ্রই আসছে",
+      "coverTitle": "শহীদওসমান হাদি"
+    },
+    {
+      "title": "লজিক্যাল সলিউশন",
+      "status": "coming-soon",
+      "descEn": "Demo preview only — a Bengali dialogue manuscript answering atheism and scepticism with science and technology. Not yet published.",
+      "descBn": "শুধু ডেমো প্রিভিউ—বিজ্ঞান ও প্রযুক্তি দিয়ে নাস্তিকতা ও সংশয়ের জবাব নিয়ে সংলাপধর্মী বাংলা পাণ্ডুলিপি। এখনো প্রকাশিত হয়নি।",
+      "link": "",
+      "badgeEn": "COMING SOON",
+      "badgeBn": "শীঘ্রই আসছে",
+      "kicker": "ডেমো প্রিভিউ",
+      "subtitle": "বিজ্ঞান ও যুক্তির সংলাপ",
+      "coverClass": "cover-logic",
+      "buttonEn": "Coming Soon",
+      "buttonBn": "শীঘ্রই আসছে",
+      "coverTitle": "লজিক্যালসলিউশন"
+    }
+  ],
+  "skills": [
+    {
+      "titleEn": "Programming",
+      "titleBn": "প্রোগ্রামিং",
+      "items": [
+        {
+          "en": "C",
+          "bn": "C"
+        },
+        {
+          "en": "Python",
+          "bn": "Python"
+        },
+        {
+          "en": "JavaScript",
+          "bn": "JavaScript"
+        },
+        {
+          "en": "C++ (Learning)",
+          "bn": "C++ (শিখছি)"
+        }
+      ]
+    },
+    {
+      "titleEn": "Web Development",
+      "titleBn": "ওয়েব ডেভেলপমেন্ট",
+      "items": [
+        {
+          "en": "HTML",
+          "bn": "HTML"
+        },
+        {
+          "en": "CSS",
+          "bn": "CSS"
+        },
+        {
+          "en": "JavaScript",
+          "bn": "JavaScript"
+        },
+        {
+          "en": "Responsive Design",
+          "bn": "রেসপন্সিভ ডিজাইন"
+        }
+      ]
+    },
+    {
+      "titleEn": "Deployment",
+      "titleBn": "ডিপ্লয়মেন্ট",
+      "items": [
+        {
+          "en": "Netlify",
+          "bn": "Netlify"
+        },
+        {
+          "en": "GitHub Pages",
+          "bn": "GitHub Pages"
+        },
+        {
+          "en": "Vercel",
+          "bn": "Vercel"
+        },
+        {
+          "en": "Custom Domain Setup",
+          "bn": "কাস্টম ডোমেইন সেটআপ"
+        }
+      ]
+    },
+    {
+      "titleEn": "Digital Marketing",
+      "titleBn": "ডিজিটাল মার্কেটিং",
+      "items": [
+        {
+          "en": "SEO",
+          "bn": "SEO"
+        },
+        {
+          "en": "Facebook Marketing",
+          "bn": "Facebook Marketing"
+        },
+        {
+          "en": "Social Media Marketing",
+          "bn": "Social Media Marketing"
+        },
+        {
+          "en": "Digital Marketing",
+          "bn": "Digital Marketing"
+        }
+      ]
+    },
+    {
+      "titleEn": "Cyber Security",
+      "titleBn": "সাইবার সিকিউরিটি",
+      "items": [
+        {
+          "en": "Currently Learning",
+          "bn": "শিখছি"
+        },
+        {
+          "en": "Security Fundamentals",
+          "bn": "নিরাপত্তার মৌলিক বিষয়"
+        },
+        {
+          "en": "Safe Lab Practice",
+          "bn": "নিরাপদ ল্যাব অনুশীলন"
+        },
+        {
+          "en": "Web Security Basics",
+          "bn": "ওয়েব সিকিউরিটির মৌলিক বিষয়"
+        }
+      ]
+    },
+    {
+      "titleEn": "Professional",
+      "titleBn": "পেশাগত দক্ষতা",
+      "items": [
+        {
+          "en": "Leadership",
+          "bn": "Leadership"
+        },
+        {
+          "en": "Communication",
+          "bn": "Communication"
+        },
+        {
+          "en": "Teamwork",
+          "bn": "Teamwork"
+        },
+        {
+          "en": "Problem Solving",
+          "bn": "Problem Solving"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "badgeEn": "Current",
+      "badgeBn": "বর্তমান",
+      "titleEn": "Bachelor of Science in Computer Science & Engineering",
+      "titleBn": "কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিংয়ে ব্যাচেলর অব সায়েন্স",
+      "institutionEn": "Uttara University",
+      "institutionBn": "উত্তরা বিশ্ববিদ্যালয়",
+      "descEn": "Undergraduate student. Alongside coursework, I build web projects and study software development, cyber security fundamentals and AI through hands-on practice.",
+      "descBn": "স্নাতক শিক্ষার্থী। কোর্সের পড়াশোনার পাশাপাশি আমি ওয়েব প্রজেক্ট তৈরি করি এবং হাতে-কলমে অনুশীলনের মাধ্যমে সফটওয়্যার ডেভেলপমেন্ট, সাইবার সিকিউরিটির মৌলিক বিষয় ও AI শিখছি।",
+      "tags": [
+        {
+          "en": "Programming",
+          "bn": "Programming"
+        },
+        {
+          "en": "Web Development",
+          "bn": "Web Development"
+        },
+        {
+          "en": "Cyber Security",
+          "bn": "সাইবার সিকিউরিটি"
+        },
+        {
+          "en": "AI",
+          "bn": "AI"
+        }
+      ]
+    },
+    {
+      "badgeEn": "HSC 2024",
+      "badgeBn": "HSC ২০২৪",
+      "titleEn": "Higher Secondary Certificate (HSC)",
+      "titleBn": "উচ্চমাধ্যমিক সার্টিফিকেট (HSC)",
+      "institutionEn": "Nawab Fayzunnesha Govt. College, Laksam",
+      "institutionBn": "নওয়াব ফয়জুন্নেছা সরকারি কলেজ, লাকসাম",
+      "descEn": "Completed higher secondary education in 2024 before starting my CSE degree at Uttara University.",
+      "descBn": "২০২৪ সালে উচ্চমাধ্যমিক সম্পন্ন করে উত্তরা বিশ্ববিদ্যালয়ে CSE ডিগ্রি শুরু করি।",
+      "tags": []
+    },
+    {
+      "badgeEn": "Self Learning",
+      "badgeBn": "নিজে শেখা",
+      "titleEn": "Programming, Web & Security Practice",
+      "titleBn": "প্রোগ্রামিং, ওয়েব ও সিকিউরিটি অনুশীলন",
+      "institutionEn": "Projects & Hands-on Labs",
+      "institutionBn": "প্রজেক্ট ও হাতে-কলমে ল্যাব",
+      "descEn": "Learning by building and deploying real projects with HTML, CSS, JavaScript, Python and C, currently learning C++, and practising cyber security fundamentals in safe lab environments.",
+      "descBn": "HTML, CSS, JavaScript, Python ও C দিয়ে বাস্তব প্রজেক্ট তৈরি ও ডিপ্লয় করে শিখছি, বর্তমানে C++ শিখছি এবং নিরাপদ ল্যাব পরিবেশে সাইবার সিকিউরিটির মৌলিক বিষয় অনুশীলন করছি।",
+      "tags": []
+    }
+  ],
+  "about": {
+    "paragraphs": [
+      {
+        "en": "I'm Mahmudul Arefin Rafi, an undergraduate Computer Science and Engineering student at Uttara University. I build practical web projects and I am growing toward software development and cyber security.",
+        "bn": "আমি মাহমুদুল আরেফিন রাফি, উত্তরা বিশ্ববিদ্যালয়ের কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগের স্নাতক শিক্ষার্থী। আমি বাস্তব কাজে লাগে এমন ওয়েব প্রজেক্ট তৈরি করি এবং সফটওয়্যার ডেভেলপমেন্ট ও সাইবার সিকিউরিটির দিকে এগিয়ে যাচ্ছি।"
+      },
+      {
+        "en": "My interests include software development, cyber security, artificial intelligence, web technologies and writing. I enjoy learning by building: small tools, community websites and apps that solve everyday problems.",
+        "bn": "আমার আগ্রহের মধ্যে আছে সফটওয়্যার ডেভেলপমেন্ট, সাইবার সিকিউরিটি, কৃত্রিম বুদ্ধিমত্তা, ওয়েব প্রযুক্তি ও লেখালেখি। তৈরি করতে করতেই শিখতে আমার ভালো লাগে—ছোট টুল, কমিউনিটি ওয়েবসাইট ও দৈনন্দিন সমস্যার সমাধানের অ্যাপ।"
+      },
+      {
+        "en": "Alongside my CSE studies, I am developing skills in programming (C, Python, JavaScript, and C++ as a learner), responsive web development, deployment with Netlify, GitHub Pages and Vercel, and the fundamentals of cyber security.",
+        "bn": "CSE পড়াশোনার পাশাপাশি আমি প্রোগ্রামিং (C, Python, JavaScript এবং শিক্ষার্থী হিসেবে C++), রেসপন্সিভ ওয়েব ডেভেলপমেন্ট, Netlify, GitHub Pages ও Vercel দিয়ে ডিপ্লয়মেন্ট এবং সাইবার সিকিউরিটির মৌলিক বিষয়ে দক্ষতা বাড়াচ্ছি।"
+      },
+      {
+        "en": "Writing is the other half of my work. I have completed five Bengali book manuscripts — on digital addiction, student politics, youth and character, Shaheed Sharif Osman Hadi, and a dialogue on faith, science and logic. They are not yet published; demo previews are on the Books page.",
+        "bn": "লেখালেখি আমার কাজের আরেকটি দিক। আমি পাঁচটি বাংলা বইয়ের পাণ্ডুলিপি সম্পন্ন করেছি—ডিজিটাল আসক্তি, ছাত্ররাজনীতি, তরুণ ও চরিত্র, শহীদ শরীফ ওসমান হাদি এবং ঈমান, বিজ্ঞান ও যুক্তি নিয়ে সংলাপ। এগুলো এখনো প্রকাশিত হয়নি; বই পেজে ডেমো প্রিভিউ আছে।"
+      }
+    ],
+    "facts": [
+      {
+        "labelEn": "Studying",
+        "labelBn": "পড়াশোনা",
+        "valueEn": "CSE, Uttara University",
+        "valueBn": "CSE, উত্তরা বিশ্ববিদ্যালয়"
+      },
+      {
+        "labelEn": "Focus",
+        "labelBn": "মনোযোগ",
+        "valueEn": "Software, Cyber Security, AI",
+        "valueBn": "সফটওয়্যার, সাইবার সিকিউরিটি, AI"
+      },
+      {
+        "labelEn": "Building",
+        "labelBn": "তৈরি করছি",
+        "valueEn": "Websites, Apps & Tools",
+        "valueBn": "ওয়েবসাইট, অ্যাপ ও টুল"
+      },
+      {
+        "labelEn": "Writing",
+        "labelBn": "লেখালেখি",
+        "valueEn": "5 Book Manuscripts",
+        "valueBn": "৫টি বইয়ের পাণ্ডুলিপি"
+      }
+    ]
+  },
+  "contact": {
+    "introEn": "Feel free to connect with me through any of the platforms below.",
+    "introBn": "নিচের যেকোনো প্ল্যাটফর্মের মাধ্যমে আমার সাথে যোগাযোগ করতে পারেন।",
+    "email": "mahmudularefinrafi@gmail.com",
+    "github": "https://github.com/mahmudularefinrafi",
+    "linkedin": "https://www.linkedin.com/in/mahmudularefinrafi/",
+    "instagram": "https://www.instagram.com/mahmudul_arefin_rafi/",
+    "facebook": ""
+  },
+  "footer": {
+    "lineEn": "Building web projects, learning cybersecurity, and writing books.",
+    "lineBn": "ওয়েব প্রজেক্ট তৈরি, সাইবার সিকিউরিটি শেখা আর বই লেখা।"
+  },
+  "site": {
+    "photoUrl": "profile.jpg",
+    "cvLink": "cv.html",
+    "logoName": "Mahmudul Arefin Rafi",
+    "logoSubtitleEn": "CSE Student · Developer · Author",
+    "logoSubtitleBn": "CSE শিক্ষার্থী · ডেভেলপার · লেখক",
+    "navLabels": [
+      {
+        "en": "Home",
+        "bn": "হোম"
+      },
+      {
+        "en": "About",
+        "bn": "সম্পর্কে"
+      },
+      {
+        "en": "Skills",
+        "bn": "দক্ষতা"
+      },
+      {
+        "en": "Education",
+        "bn": "শিক্ষা"
+      },
+      {
+        "en": "Projects",
+        "bn": "প্রজেক্ট"
+      },
+      {
+        "en": "Books",
+        "bn": "বই"
+      },
+      {
+        "en": "Contact",
+        "bn": "যোগাযোগ"
+      }
+    ],
+    "accent": "",
+    "sections": {
+      "badge": true,
+      "stats": true,
+      "featured": true,
+      "destination": true
+    },
+    "pages": {
+      "index": {
+        "title": "Mahmudul Arefin Rafi — CSE Student & Aspiring Software Developer",
+        "description": "Portfolio of Mahmudul Arefin Rafi: CSE student, aspiring software developer, cybersecurity enthusiast and author. Projects, skills, books and CV."
+      },
+      "about": {
+        "title": "About Me | Mahmudul Arefin Rafi",
+        "description": "About Mahmudul Arefin Rafi — CSE student at Uttara University, aspiring software developer, cybersecurity enthusiast and author."
+      },
+      "skills": {
+        "title": "My Skills | Mahmudul Arefin Rafi",
+        "description": "Technical and professional skills of Mahmudul Arefin Rafi: web development, JavaScript, Python, C++, cybersecurity and deployment."
+      },
+      "education": {
+        "title": "Education | Mahmudul Arefin Rafi",
+        "description": "Education of Mahmudul Arefin Rafi: CSE at Uttara University and HSC 2024 from Nawab Fayzunnesha Govt. College, Laksam."
+      },
+      "projects": {
+        "title": "Projects | Mahmudul Arefin Rafi",
+        "description": "23 projects by Mahmudul Arefin Rafi: web apps, community websites, tools and books — Pay Receipt, Khilpara and more."
+      },
+      "books": {
+        "title": "Books & Writing | Mahmudul Arefin Rafi",
+        "description": "Books and writing by Mahmudul Arefin Rafi: two books to read online and five upcoming manuscripts."
+      },
+      "contact": {
+        "title": "Contact | Mahmudul Arefin Rafi",
+        "description": "Contact Mahmudul Arefin Rafi for internships, collaboration or work opportunities."
+      }
+    },
+    "formRecipientNote": "Contact form messages go to the email above (Google Apps Script + mailto fallback)."
+  },
+  "destination": [
+    {
+      "link": "about.html",
+      "titleEn": "About Me",
+      "titleBn": "আমার সম্পর্কে",
+      "descEn": "My introduction and journey at a glance",
+      "descBn": "এক নজরে আমার পরিচয় ও যাত্রা",
+      "ctaEn": "Learn more ↗",
+      "ctaBn": "দেখুন ↗"
+    },
+    {
+      "link": "skills.html",
+      "titleEn": "Skills",
+      "titleBn": "দক্ষতা",
+      "descEn": "Technical and professional skills",
+      "descBn": "প্রযুক্তি ও পেশাগত দক্ষতা",
+      "ctaEn": "Explore skills ↗",
+      "ctaBn": "দেখুন ↗"
+    },
+    {
+      "link": "education.html",
+      "titleEn": "Education",
+      "titleBn": "শিক্ষা",
+      "descEn": "My academic journey",
+      "descBn": "আমার শিক্ষাজীবন",
+      "ctaEn": "View education ↗",
+      "ctaBn": "দেখুন ↗"
+    },
+    {
+      "link": "projects.html",
+      "titleEn": "Projects",
+      "titleBn": "প্রজেক্ট",
+      "descEn": "Websites, apps and tools I have built",
+      "descBn": "আমার তৈরি ওয়েবসাইট, অ্যাপ ও টুল",
+      "ctaEn": "Explore projects ↗",
+      "ctaBn": "দেখুন ↗"
+    },
+    {
+      "link": "books.html",
+      "titleEn": "Books & Writing",
+      "titleBn": "বই ও লেখালেখি",
+      "descEn": "My books and writing",
+      "descBn": "আমার বই ও লেখালেখি",
+      "ctaEn": "Read more ↗",
+      "ctaBn": "দেখুন ↗"
+    },
+    {
+      "link": "contact.html",
+      "titleEn": "Contact",
+      "titleBn": "যোগাযোগ",
+      "descEn": "For work, collaboration or contact",
+      "descBn": "কাজ, সহযোগিতা বা যোগাযোগের জন্য",
+      "ctaEn": "Get in touch ↗",
+      "ctaBn": "দেখুন ↗"
+    }
+  ],
+  "headings": {
+    "about": {
+      "kickerEn": "Get To Know Me",
+      "kickerBn": "আমার সম্পর্কে জানুন",
+      "titleEn": "About Me",
+      "titleBn": "আমার সম্পর্কে",
+      "subtitleEn": "",
+      "subtitleBn": ""
+    },
+    "skills": {
+      "kickerEn": "What I Know",
+      "kickerBn": "আমার দক্ষতা",
+      "titleEn": "My Skills",
+      "titleBn": "আমার দক্ষতা",
+      "subtitleEn": "",
+      "subtitleBn": ""
+    },
+    "education": {
+      "kickerEn": "My Academic Journey",
+      "kickerBn": "আমার শিক্ষাজীবন",
+      "titleEn": "Education",
+      "titleBn": "শিক্ষা",
+      "subtitleEn": "",
+      "subtitleBn": ""
+    },
+    "projects": {
+      "kickerEn": "My Work",
+      "kickerBn": "আমার কাজ",
+      "titleEn": "Projects",
+      "titleBn": "প্রজেক্টসমূহ",
+      "subtitleEn": "A collection of apps, tools, and experiments I've built.",
+      "subtitleBn": "আমার তৈরি বিভিন্ন অ্যাপ, টুল এবং পরীক্ষামূলক প্রজেক্টের সংগ্রহ।"
+    },
+    "books": {
+      "kickerEn": "My Writing",
+      "kickerBn": "আমার লেখা",
+      "titleEn": "Books",
+      "titleBn": "বইসমূহ",
+      "subtitleEn": "A collection of my books and writing.",
+      "subtitleBn": "আমার বই ও লেখালেখির সংগ্রহ।"
+    },
+    "contact": {
+      "kickerEn": "Let's Connect",
+      "kickerBn": "যোগাযোগ করি",
+      "titleEn": "Contact Me",
+      "titleBn": "যোগাযোগ করুন",
+      "subtitleEn": "",
+      "subtitleBn": ""
+    },
+    "featured": {
+      "kickerEn": "Selected Work",
+      "kickerBn": "বাছাইকৃত কাজ",
+      "titleEn": "Featured Projects",
+      "titleBn": "ফিচার্ড প্রজেক্ট",
+      "subtitleEn": "A few projects I want you to see first.",
+      "subtitleBn": "প্রথমেই যেগুলো দেখতে চাইবে, আমার সেসব গুরুত্বপূর্ণ প্রজেক্ট।"
+    },
+    "destination": {
+      "kickerEn": "Explore My Portfolio",
+      "kickerBn": "আমার পোর্টফোলিও ঘুরে দেখুন",
+      "titleEn": "Choose Your Destination",
+      "titleBn": "আপনি কী দেখতে চান?",
+      "subtitleEn": "Everything has its own space. Pick a section to explore it in detail.",
+      "subtitleBn": "প্রতিটি বিষয়ের জন্য আলাদা পেজ—আপনার পছন্দের অংশটি বেছে নিন।"
+    }
+  },
+  "booksHeadings": {
+    "available": {
+      "titleEn": "Available to Read",
+      "titleBn": "পড়ার জন্য উপলব্ধ",
+      "subtitleEn": "Choose a title to open its reading page.",
+      "subtitleBn": "পড়ার পেজ খুলতে একটি বই বেছে নিন।"
+    },
+    "comingSoon": {
+      "titleEn": "Coming Soon",
+      "titleBn": "শীঘ্রই আসছে",
+      "subtitleEn": "Demo previews only — these books are not yet published.",
+      "subtitleBn": "শুধু ডেমো প্রিভিউ—এই বইগুলো এখনো প্রকাশিত হয়নি।"
+    }
+  }
+}
