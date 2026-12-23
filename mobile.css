@@ -278,3 +278,16 @@
 @media(max-width:680px){.contact-form-wrap button.btn{width:100%;align-self:stretch}}
 
 .coming-soon-link::before{content:none!important;display:none!important}
+
+/* Minimal book previews */
+.book-demo-art{color:#26241f!important;padding:30px 24px!important;text-align:center!important}
+.book-demo-art:before,.book-demo-art:after,.book-demo-orbit{display:none!important;content:none!important}
+.cover-faith{background:#f3efe4!important}.cover-mind{background:#edeaf3!important}
+.cover-screen{background:#e7edf1!important}.cover-campus{background:#f2ece1!important}
+.cover-self{background:#e8efe9!important}.cover-hadi{background:#f1e9e6!important}
+.cover-logic{background:#e8ecf3!important}
+.book-demo-kicker,.book-demo-subtitle{display:none!important}
+.book-demo-title{font-family:'Hind Siliguri',sans-serif!important;font-size:clamp(24px,2.6vw,32px)!important;font-weight:600!important;line-height:1.5!important;color:#26241f!important;text-shadow:none!important;letter-spacing:0!important}
+.book-demo-rule{width:30px!important;height:1px!important;margin:16px auto!important;background:#a49a86!important}
+.book-demo-footer{margin-top:0!important;color:#7a7466!important;font-size:13px!important}
+.book-demo-badge{right:14px!important;top:14px!important;padding:4px 8px!important;border:1px solid rgba(38,36,31,.28)!important;color:#5c574c!important;background:transparent!important;font:600 7.5px 'Manrope',sans-serif!important;letter-spacing:1.4px!important}
