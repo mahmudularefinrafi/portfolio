@@ -276,3 +276,5 @@
 .contact-form-wrap input,.contact-form-wrap textarea{width:100%;box-sizing:border-box}
 .contact-form-wrap button.btn{align-self:flex-start}
 @media(max-width:680px){.contact-form-wrap button.btn{width:100%;align-self:stretch}}
+
+.coming-soon-link::before{content:none!important;display:none!important}
