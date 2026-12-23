@@ -41,19 +41,26 @@ grid2.querySelectorAll('.project-card:not([data-preview-done])').forEach(card=>{
  const url=live.href;
  const title=card.querySelector('h3')?.textContent?.trim()||'Project';
  image.className='project-image live-preview';
- image.innerHTML='<div class="preview-status">LOADING REAL PROJECT PREVIEW...</div>';
- const img=document.createElement('img');
- deferPreview(img,url);
- img.alt=title+' — real website screenshot';
- img.loading='lazy';
- img.decoding='async';
- img.onload=()=>image.classList.add('loaded');
- img.onerror=()=>{
+ const showFallback=()=>{
   image.classList.add('error');
   const status=image.querySelector('.preview-status');
-  if(status){status.textContent='';status.classList.add('preview-fallback');status.innerHTML='<span class="fallback-kicker">PROJECT PREVIEW</span><strong></strong><span class="fallback-caption">Open the live website to explore</span>';status.querySelector('strong').textContent=title;}
+  if(status){status.textContent='';status.classList.add('preview-fallback');status.innerHTML='<span class="fallback-kicker">GITHUB PROJECT</span><strong></strong><span class="fallback-caption">Open the repository to explore</span>';status.querySelector('strong').textContent=title;}
  };
- image.appendChild(img);
+ image.innerHTML='<div class="preview-status">LOADING REAL PROJECT PREVIEW...</div>';
+ if(/(^|\.)github\.com$/i.test(new URL(url).hostname)){
+  /* GitHub pages do not screenshot reliably (blank/login wall), so show a titled preview card instead of an endless loading box. */
+  showFallback();
+ }else{
+  const img=document.createElement('img');
+  deferPreview(img,url);
+  img.alt=title+' — real website screenshot';
+  img.loading='lazy';
+  img.decoding='async';
+  const fallbackTimer=setTimeout(()=>{if(!image.classList.contains('loaded'))showFallback();},9000);
+  img.onload=()=>{clearTimeout(fallbackTimer);image.classList.add('loaded');image.classList.remove('error');};
+  img.onerror=()=>{clearTimeout(fallbackTimer);showFallback();};
+  image.appendChild(img);
+ }
  if(!card.querySelector('.project-preview-actions')){
   const actions=document.createElement('div');
   actions.className='project-preview-actions';

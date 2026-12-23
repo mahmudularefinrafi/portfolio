@@ -363,3 +363,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #7db4ff;outline-offset:3p
 .footer-social a,.social-links a{display:inline-flex;align-items:center;gap:7px}
 .social-icon{width:16px;height:16px;flex:0 0 auto}
 .footer-social a:hover .social-icon,.social-links a:hover .social-icon{color:var(--accent,#72b7ff)}
+
+/* Bottom project row must always be fully visible; filter-hidden must beat mobile display overrides */
+#projects{height:auto!important;max-height:none!important;overflow:visible!important;padding-bottom:70px}
+#projects .projects-container{height:auto!important;max-height:none!important;overflow:visible!important;align-items:start;grid-auto-rows:auto}
+#projects .project-card{visibility:visible!important;opacity:1!important}
+#projects .project-card.filter-hidden{display:none!important}
+.filter-empty[hidden]{display:none!important}
+.site-footer{clear:both}
