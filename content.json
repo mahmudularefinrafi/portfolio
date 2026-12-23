@@ -751,7 +751,7 @@
   "about": {
     "paragraphs": [
       {
-        "en": "I'm Mahmudul Arefin Rafi, an undergraduate Computer Science and Engineering student at Uttara University. I build practical web projects and I am growing toward software development and cyber security.",
+        "en": "I'm Mahmudul  Rafi, an undergraduate Computer Science and Engineering student at Uttara University. I build practical web projects and I am growing toward software development and cyber security.",
         "bn": "আমি মাহমুদুল আরেফিন রাফি, উত্তরা বিশ্ববিদ্যালয়ের কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগের স্নাতক শিক্ষার্থী। আমি বাস্তব কাজে লাগে এমন ওয়েব প্রজেক্ট তৈরি করি এবং সফটওয়্যার ডেভেলপমেন্ট ও সাইবার সিকিউরিটির দিকে এগিয়ে যাচ্ছি।"
       },
       {
@@ -845,7 +845,7 @@
     ],
     "accent": "",
     "sections": {
-      "badge": false,
+      "badge": true,
       "stats": true,
       "featured": true,
       "destination": true
