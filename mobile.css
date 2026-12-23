@@ -339,3 +339,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #7db4ff;outline-offset:3p
   .logo-mark{width:38px;height:38px;font-size:19px}
   .tool-btn{padding:0 9px;font-size:10px}
 }
+
+/* Recommended customizations: internship badge, stats, project filter + tags */
+.internship-badge{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;padding:7px 14px;border:1px solid rgba(74,222,128,.4);border-radius:999px;background:rgba(74,222,128,.1);color:#bbf7d0;font:700 12.5px 'Manrope','Hind Siliguri',sans-serif;letter-spacing:.3px}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.55);animation:badgePulse 2s ease-out infinite}
+@keyframes badgePulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@media(prefers-reduced-motion:reduce){.badge-dot{animation:none}}
+.hero-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-stat{display:flex;flex-direction:column;gap:2px;min-width:118px;padding:14px 18px;border:1px solid rgba(150,190,255,.18);border-radius:16px;background:rgba(255,255,255,.04);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.stat-number{font:800 26px 'Manrope',sans-serif;color:#fff;line-height:1.1}
+.stat-label{font:600 12px 'Manrope','Hind Siliguri',sans-serif;color:#9db2cc;letter-spacing:.4px}
+.project-filters{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:6px auto 14px;padding:0 16px}
+.filter-btn{padding:9px 18px;border:1px solid rgba(150,190,255,.28);border-radius:999px;background:rgba(255,255,255,.045);color:#c8d8f0;font:700 13px 'Manrope','Hind Siliguri',sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.filter-btn:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateY(-1px)}
+.filter-btn.active{background:linear-gradient(135deg,#3a86ff,#7a6cff);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(58,134,255,.3)}
+.filter-count{text-align:center;color:#9db2cc;font:600 13px 'Manrope','Hind Siliguri',sans-serif;margin:0 0 22px}
+.filter-empty{text-align:center;color:#9db2cc;font:600 15px 'Manrope','Hind Siliguri',sans-serif;padding:34px 16px}
+.project-card.filter-hidden{display:none!important}
+.tech-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.tech-tag{padding:4px 10px;border:1px solid rgba(125,180,255,.3);border-radius:999px;background:rgba(58,134,255,.1);color:#bcd8ff;font:700 10.5px 'Manrope',sans-serif;letter-spacing:.5px}
+@media(max-width:560px){.hero-stat{min-width:96px;padding:12px 14px}.stat-number{font-size:22px}.filter-btn{padding:8px 14px;font-size:12.5px}}
