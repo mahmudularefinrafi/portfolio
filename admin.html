@@ -31,9 +31,39 @@ input[type=checkbox]{width:auto;margin-right:8px}input[type=color]{height:42px;p
 .small{padding:6px 10px;font-size:12px}.danger{color:#ff9c9c}
 #status{white-space:pre-wrap;font-size:13px;margin-top:12px;line-height:1.6}
 .note{color:#93a5bd;font-size:13px;line-height:1.7}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{width:100%;max-width:420px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px 24px}
+.login-logo{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#3a86ff,#9b7cff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;margin-bottom:14px}
+.login-card h1{font-size:22px;margin-bottom:6px}
+.login-card .publish{width:100%;margin-top:12px}
+.login-card .btn{display:block;text-align:center;margin-top:10px}
+#loginStatus{white-space:pre-wrap;font-size:13px;margin-top:12px;line-height:1.6;color:#ff9c9c}
+#loginStatus.ok{color:#7ee2a8}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<section class="login-wrap" id="loginScreen">
+<div class="login-card">
+<div class="login-logo">R.</div>
+<h1>Portfolio Admin</h1>
+<div class="sub">Login to edit your portfolio.</div>
+<div id="savedTokenBox" hidden>
+<button class="publish" id="continueBtn">Continue with saved token</button>
+<button class="btn" id="differentTokenBtn" style="width:100%">Use a different token</button>
+</div>
+<div id="tokenFormBox">
+<label style="margin-top:16px">GitHub token
+<input id="tokenInput" type="password" placeholder="Paste your GitHub token" autocomplete="off">
+</label>
+<button class="publish" id="loginBtn">Login</button>
+</div>
+<div id="loginStatus" aria-live="polite"></div>
+<p class="note">Token: GitHub Settings → Developer settings → Fine-grained tokens → Generate new token → Repository access: only <b>mahmudularefinrafi/portfolio</b> → Permissions: <b>Contents: Read and write</b>. The token stays only in this browser.</p>
+<a class="btn" href="index.html">← Back to site</a>
+</div>
+</section>
+<div id="adminApp" hidden>
 <header><div style="max-width:980px;margin:0 auto">
 <h1>R. Portfolio Admin</h1>
 <div class="sub">Edit anything, then Publish. Visitors see changes in about 1 minute. Draft auto-saves in this browser.</div>
@@ -43,30 +73,27 @@ input[type=checkbox]{width:auto;margin-right:8px}input[type=color]{height:42px;p
 <button id="exportBtn">Export JSON</button>
 <label class="btn" style="margin:0">Import JSON<input type="file" id="importFile" accept=".json" hidden></label>
 <button id="resetBtn">Reset draft</button>
-<span id="dirtyState" class="clean">Saved</span>
-</div>
-<div class="bar">
-<input id="tokenInput" type="password" placeholder="GitHub token (only needed to Publish)" style="max-width:420px;margin:0" autocomplete="off">
-<button id="saveTokenBtn">Save token</button>
 <button id="logoutBtn">Logout</button>
-<span class="note" id="tokenState"></span>
+<span id="dirtyState" class="clean">Saved</span>
 </div>
 <div id="status" aria-live="polite"></div>
 </div></header>
 <main class="wrap">
 <nav class="tabs" id="tabs"></nav>
 <section id="panel"></section>
-<p class="note">Token: GitHub Settings → Developer settings → Fine-grained tokens → Generate new token → Repository access: only <b>mahmudularefinrafi/portfolio</b> → Permissions: <b>Contents: Read and write</b>. The token stays only in this browser (localStorage), never in the site code. Anyone can open this admin page, but without your token nobody can publish.</p>
+<p class="note">Token: GitHub Settings → Developer settings → Fine-grained tokens → Generate new token → Repository access: only <b>mahmudularefinrafi/portfolio</b> → Permissions: <b>Contents: Read and write</b>. The token stays only in this browser (localStorage), never in the site code. Only after login can anything be edited or published.</p>
 </main>
+</div>
 <script>
 'use strict';
 const REPO='mahmudularefinrafi/portfolio',FILE='content.json';
-let data=null,tab='Hero',dirty=false;
+let data=null,tab='Hero',dirty=false,sessionToken=null;
 const $=s=>document.querySelector(s);
 function markDirty(){dirty=true;$('#dirtyState').textContent='Unsaved changes';$('#dirtyState').className='dirty';
  try{localStorage.setItem('portfolio-admin-draft',JSON.stringify(data));}catch(e){}}
 function markClean(msg){dirty=false;$('#dirtyState').textContent=msg||'Saved';$('#dirtyState').className='clean';}
-function status(msg){$('#status').textContent=msg;}
+function status(msg){const e=$('#status');if(e)e.textContent=msg;}
+function loginStatus(msg,ok){const e=$('#loginStatus');e.textContent=msg||'';e.className=ok?'ok':'';}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function field(label,obj,key,opts={}){
  const wrap=el('label',null,label);
@@ -215,16 +242,51 @@ function render(){
  Object.keys(TABS).forEach(name=>{const b=el('button',name===tab?'active':'',name);b.onclick=()=>{tab=name;render();};tabs.appendChild(b);});
  const panel=$('#panel');panel.innerHTML='';TABS[tab](panel);
 }
-function tokenState(){$('#tokenState').textContent=localStorage.getItem('portfolio-admin-token')?'Token saved in this browser.':'No token saved.';}
-$('#saveTokenBtn').onclick=()=>{const v=$('#tokenInput').value.trim();if(!v){status('Paste a token first.');return;}localStorage.setItem('portfolio-admin-token',v);$('#tokenInput').value='';tokenState();status('Token saved in this browser only.');};
-$('#logoutBtn').onclick=()=>{localStorage.removeItem('portfolio-admin-token');tokenState();status('Logged out. Token removed from this browser.');};
+function showLogin(){
+ sessionToken=null;data=null;
+ $('#tabs').innerHTML='';$('#panel').innerHTML='';
+ $('#adminApp').hidden=true;$('#loginScreen').hidden=false;
+ const saved=!!localStorage.getItem('portfolio-admin-token');
+ $('#savedTokenBox').hidden=!saved;$('#tokenFormBox').hidden=saved;
+ $('#tokenInput').value='';
+}
+async function validateToken(token){
+ const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+ const repoRes=await fetch('https://api.github.com/repos/'+REPO,{headers});
+ if(repoRes.status===401||repoRes.status===403)throw new Error('Login failed: token is invalid or expired. Check the token and try again.');
+ if(!repoRes.ok)throw new Error('Login failed (HTTP '+repoRes.status+'). Check your connection and token.');
+ const repo=await repoRes.json();
+ if(!repo||repo.full_name!==REPO)throw new Error('Login failed: this token cannot access '+REPO+'.');
+ const fileRes=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+FILE,{headers});
+ if(fileRes.status===401||fileRes.status===403)throw new Error('Login failed: token has no Contents permission for this repo. Give it Contents: Read and write on '+REPO+' only.');
+ if(!fileRes.ok)throw new Error('Login failed: could not read '+FILE+' (HTTP '+fileRes.status+').');
+}
+async function doLogin(token){
+ if(!token){loginStatus('Paste your GitHub token first.');return;}
+ loginStatus('Checking token...',true);
+ $('#loginBtn').disabled=true;$('#continueBtn').disabled=true;
+ try{
+  await validateToken(token);
+  sessionToken=token;
+  localStorage.setItem('portfolio-admin-token',token);
+  $('#tokenInput').value='';loginStatus('');
+  $('#loginScreen').hidden=true;$('#adminApp').hidden=false;
+  await init();
+ }catch(err){loginStatus(String(err.message||err));}
+ finally{$('#loginBtn').disabled=false;$('#continueBtn').disabled=false;}
+}
+$('#loginBtn').onclick=()=>doLogin($('#tokenInput').value.trim());
+$('#tokenInput').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin($('#tokenInput').value.trim());});
+$('#continueBtn').onclick=()=>doLogin(localStorage.getItem('portfolio-admin-token')||'');
+$('#differentTokenBtn').onclick=()=>{localStorage.removeItem('portfolio-admin-token');loginStatus('');showLogin();};
+$('#logoutBtn').onclick=()=>{localStorage.removeItem('portfolio-admin-token');showLogin();loginStatus('Logged out. Token removed from this browser.',true);};
 $('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='content.json';a.click();};
 $('#importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{data=JSON.parse(t);markDirty();render();status('Imported. Review, then Publish.');}catch(err){status('Import failed: invalid JSON.');}});});
 $('#resetBtn').onclick=()=>{if(confirm('Discard local draft and reload published content?')){localStorage.removeItem('portfolio-admin-draft');location.reload();}};
 function b64(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
 $('#publishBtn').onclick=async()=>{
- const token=localStorage.getItem('portfolio-admin-token');
- if(!token){status('Publish needs your GitHub token. Paste it above and Save token first.');return;}
+ const token=sessionToken;
+ if(!token){status('Session expired. Logout and login again to publish.');return;}
  status('Publishing...');
  try{
   const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
@@ -239,7 +301,6 @@ $('#publishBtn').onclick=async()=>{
  }catch(err){status(String(err.message||err));}
 };
 async function init(){
- tokenState();
  const draft=localStorage.getItem('portfolio-admin-draft');
  try{
   const r=await fetch('content.json?v='+Date.now(),{cache:'no-store'});
@@ -250,7 +311,7 @@ async function init(){
  }catch(e){status('Could not load content.json. Check connection and refresh.');return;}
  render();
 }
-init();
+showLogin();
 </script>
 </body>
 </html>
