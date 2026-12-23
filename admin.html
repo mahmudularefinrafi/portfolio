@@ -47,19 +47,18 @@ input[type=checkbox]{width:auto;margin-right:8px}input[type=color]{height:42px;p
 <div class="login-card">
 <div class="login-logo">R.</div>
 <h1>Portfolio Admin</h1>
-<div class="sub">Login to edit your portfolio.</div>
+<div class="sub">Login with your secret code</div>
 <div id="savedTokenBox" hidden>
-<button class="publish" id="continueBtn">Continue with saved token</button>
-<button class="btn" id="differentTokenBtn" style="width:100%">Use a different token</button>
+<button class="publish" id="continueBtn">Continue with saved code</button>
+<button class="btn" id="differentTokenBtn" style="width:100%">Use a different code</button>
 </div>
 <div id="tokenFormBox">
-<label style="margin-top:16px">GitHub token
-<input id="tokenInput" type="password" placeholder="Paste your GitHub token" autocomplete="off">
+<label style="margin-top:16px">Secret code
+<input id="tokenInput" type="password" placeholder="Enter your secret code" autocomplete="off">
 </label>
 <button class="publish" id="loginBtn">Login</button>
 </div>
 <div id="loginStatus" aria-live="polite"></div>
-<p class="note">Token: GitHub Settings → Developer settings → Fine-grained tokens → Generate new token → Repository access: only <b>mahmudularefinrafi/portfolio</b> → Permissions: <b>Contents: Read and write</b>. The token stays only in this browser.</p>
 <a class="btn" href="index.html">← Back to site</a>
 </div>
 </section>
@@ -81,7 +80,6 @@ input[type=checkbox]{width:auto;margin-right:8px}input[type=color]{height:42px;p
 <main class="wrap">
 <nav class="tabs" id="tabs"></nav>
 <section id="panel"></section>
-<p class="note">Token: GitHub Settings → Developer settings → Fine-grained tokens → Generate new token → Repository access: only <b>mahmudularefinrafi/portfolio</b> → Permissions: <b>Contents: Read and write</b>. The token stays only in this browser (localStorage), never in the site code. Only after login can anything be edited or published.</p>
 </main>
 </div>
 <script>
@@ -253,17 +251,17 @@ function showLogin(){
 async function validateToken(token){
  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
  const repoRes=await fetch('https://api.github.com/repos/'+REPO,{headers});
- if(repoRes.status===401||repoRes.status===403)throw new Error('Login failed: token is invalid or expired. Check the token and try again.');
- if(!repoRes.ok)throw new Error('Login failed (HTTP '+repoRes.status+'). Check your connection and token.');
+ if(repoRes.status===401||repoRes.status===403)throw new Error('Login failed: secret code is invalid or expired. Check the code and try again.');
+ if(!repoRes.ok)throw new Error('Login failed (HTTP '+repoRes.status+'). Check your connection and secret code.');
  const repo=await repoRes.json();
- if(!repo||repo.full_name!==REPO)throw new Error('Login failed: this token cannot access '+REPO+'.');
+ if(!repo||repo.full_name!==REPO)throw new Error('Login failed: this secret code cannot access the portfolio.');
  const fileRes=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+FILE,{headers});
- if(fileRes.status===401||fileRes.status===403)throw new Error('Login failed: token has no Contents permission for this repo. Give it Contents: Read and write on '+REPO+' only.');
+ if(fileRes.status===401||fileRes.status===403)throw new Error('Login failed: this secret code does not have permission to edit the portfolio.');
  if(!fileRes.ok)throw new Error('Login failed: could not read '+FILE+' (HTTP '+fileRes.status+').');
 }
 async function doLogin(token){
- if(!token){loginStatus('Paste your GitHub token first.');return;}
- loginStatus('Checking token...',true);
+ if(!token){loginStatus('Enter your secret code first.');return;}
+ loginStatus('Checking...',true);
  $('#loginBtn').disabled=true;$('#continueBtn').disabled=true;
  try{
   await validateToken(token);
@@ -279,7 +277,7 @@ $('#loginBtn').onclick=()=>doLogin($('#tokenInput').value.trim());
 $('#tokenInput').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin($('#tokenInput').value.trim());});
 $('#continueBtn').onclick=()=>doLogin(localStorage.getItem('portfolio-admin-token')||'');
 $('#differentTokenBtn').onclick=()=>{localStorage.removeItem('portfolio-admin-token');loginStatus('');showLogin();};
-$('#logoutBtn').onclick=()=>{localStorage.removeItem('portfolio-admin-token');showLogin();loginStatus('Logged out. Token removed from this browser.',true);};
+$('#logoutBtn').onclick=()=>{localStorage.removeItem('portfolio-admin-token');showLogin();loginStatus('Logged out.',true);};
 $('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='content.json';a.click();};
 $('#importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{data=JSON.parse(t);markDirty();render();status('Imported. Review, then Publish.');}catch(err){status('Import failed: invalid JSON.');}});});
 $('#resetBtn').onclick=()=>{if(confirm('Discard local draft and reload published content?')){localStorage.removeItem('portfolio-admin-draft');location.reload();}};
@@ -291,11 +289,11 @@ $('#publishBtn').onclick=async()=>{
  try{
   const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
   const get=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+FILE,{headers});
-  if(!get.ok)throw new Error('Could not read current content.json (HTTP '+get.status+'). Check token repo access and Contents permission.');
+  if(!get.ok)throw new Error('Could not read current content (HTTP '+get.status+'). Check your secret code.');
   const cur=await get.json();
   const put=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+FILE,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},
    body:JSON.stringify({message:'Update portfolio content via admin panel',content:b64(JSON.stringify(data,null,2)+'\n'),sha:cur.sha,branch:'main'})});
-  if(!put.ok){const e=await put.json().catch(()=>({}));throw new Error('Publish failed (HTTP '+put.status+'). '+(e.message||'Check token permission: Contents read/write on portfolio repo only.'));}
+  if(!put.ok){const e=await put.json().catch(()=>({}));throw new Error('Publish failed (HTTP '+put.status+'). '+(e.message||'Check your secret code permission.'));}
   localStorage.removeItem('portfolio-admin-draft');markClean('Published');
   status('Published successfully. GitHub Pages usually updates in about 1 minute. Then refresh the site.');
  }catch(err){status(String(err.message||err));}
