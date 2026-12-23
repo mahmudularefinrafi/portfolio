@@ -845,7 +845,7 @@
     ],
     "accent": "",
     "sections": {
-      "badge": true,
+      "badge": false,
       "stats": true,
       "featured": true,
       "destination": true
