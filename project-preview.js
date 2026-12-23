@@ -32,9 +32,10 @@ const style=document.createElement('style');style.textContent=`
 
 if(grid){
 grid.querySelectorAll('.project-card').forEach(card=>{
- const live=card.querySelector('.project-link');
+ const live=card.querySelector('a.project-link');
  const image=card.querySelector('.project-image');
- if(!live||!image)return;
+ if(!image)return;
+ if(!live){image.classList.add('book-demo-preview');return;}
  const url=live.href;
  const title=card.querySelector('h3')?.textContent?.trim()||'Project';
  image.className='project-image live-preview';
@@ -56,7 +57,7 @@ grid.querySelectorAll('.project-card').forEach(card=>{
   actions.className='project-preview-actions';
   const liveBtn=document.createElement('a');
   liveBtn.href=url;liveBtn.target='_blank';liveBtn.rel='noopener noreferrer';
-  liveBtn.textContent='Open Project ↗';
+  liveBtn.dataset.en='Open Project ↗';liveBtn.dataset.bn='প্রজেক্ট খুলুন ↗';liveBtn.textContent=document.documentElement.lang==='bn'?liveBtn.dataset.bn:liveBtn.dataset.en;
   const gh=document.createElement('a');
   gh.href=card.dataset.github||'https://github.com/mahmudularefinrafi';
   gh.target='_blank';gh.rel='noopener noreferrer';gh.textContent='GitHub ↗';
@@ -113,8 +114,8 @@ if(featuredGrid){
 }
 
 /* BOOKS: real website thumbnails, centered CTA, and whole-card navigation */
-const bookGrid=document.querySelector('#books .projects-container');
-if(bookGrid){
+const bookGrids=document.querySelectorAll('#books .projects-container');
+if(bookGrids.length){
  const bookStyle=document.createElement('style');
  bookStyle.textContent=`
  #books .project-card{position:relative;display:flex;flex-direction:column;min-height:100%;cursor:pointer;border:1px solid rgba(133,177,255,.24);background:linear-gradient(145deg,rgba(18,29,54,.92),rgba(8,13,27,.94));box-shadow:0 18px 45px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .3s,border-color .3s,box-shadow .3s}
@@ -143,44 +144,29 @@ if(bookGrid){
  #books .project-card h3{font-family:'Hind Siliguri','Noto Serif Bengali',serif;font-size:clamp(21px,2vw,25px);line-height:1.5;padding:22px 24px 8px}
  #books .project-card p{padding:0 24px 18px;flex:1;line-height:1.8}
  #books .project-card .project-link{display:flex!important;align-items:center;justify-content:center;gap:8px;width:calc(100% - 48px);min-height:48px;margin:0 24px 24px;padding:12px 18px;border:1px solid rgba(117,190,255,.48);border-radius:14px;background:linear-gradient(135deg,rgba(72,139,255,.19),rgba(129,93,255,.16));color:#f2f7ff;font-weight:800;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 24px rgba(30,95,220,.1);transition:background .25s,border-color .25s,transform .25s}
- #books .project-card .project-link:after{content:'↗';font-family:Arial,sans-serif}
  #books .project-card .project-link:hover{transform:translateY(-2px);border-color:rgba(117,210,255,.85);background:linear-gradient(135deg,rgba(72,139,255,.32),rgba(129,93,255,.28))}
  #books .project-card:focus-visible{outline:2px solid #83d7ff;outline-offset:4px}
  @media(max-width:680px){#books .project-image.book-live-preview{height:auto!important;min-height:0!important;aspect-ratio:3/2!important}#books .project-card h3{padding:20px 18px 8px}#books .project-card p{padding:0 18px 16px}#books .project-card .project-link{width:calc(100% - 36px);margin:0 18px 18px;min-height:46px}}
  @media(prefers-reduced-motion:reduce){#books .project-card,#books .project-image.book-live-preview img,#books .project-card .project-link{transition:none}}
  `;
  document.head.appendChild(bookStyle);
- bookGrid.querySelectorAll('.project-card').forEach(card=>{
-  const link=card.querySelector('.project-link');
+ document.querySelectorAll('#books .project-card').forEach(card=>{
+  const link=card.querySelector('a.project-link');
   const preview=card.querySelector('.project-image');
-  if(!link||!preview)return;
+  if(!preview)return;
+  preview.classList.add('book-live-preview');
+  if(preview.querySelector('.book-demo-art')){preview.classList.add('book-demo-preview');return;}
+  if(!link)return;
   const url=link.href;
-  preview.className='project-image book-live-preview';
   const title=card.querySelector('h3')?.textContent?.trim()||'';
-  if(title==='সদ্য দ্বীনের পথে ফেরা'){
-   preview.classList.add('book-demo-preview');
-   preview.innerHTML='<div class="book-demo-art" aria-label="Demo preview for সদ্য দ্বীনের পথে ফেরা"><div class="book-demo-orbit"></div><div class="book-demo-kicker">একটি নতুন সূচনার গাইডবুক</div><div class="book-demo-title">সদ্য দ্বীনের<br>পথে ফেরা</div><div class="book-demo-rule"></div><div class="book-demo-subtitle">ফিরে আসা • নতুন শুরু • আত্মশুদ্ধি</div><div class="book-demo-footer">মাহমুদুল আরেফিন রাফি</div><span class="book-demo-badge">DEMO PREVIEW</span></div>';
-   return;
-  }
   preview.innerHTML='<div class="book-preview-status">LOADING PREVIEW</div>';
   const img=document.createElement('img');
   deferPreview(img,url);
-  img.alt=(card.querySelector('h3')?.textContent||'Book')+' website preview';
+  img.alt=title+' website preview';
   img.loading='lazy';
   img.onload=()=>preview.classList.add('loaded');
-  img.onerror=()=>{preview.classList.add('error');const s=preview.querySelector('.book-preview-status');if(s){s.textContent='';s.classList.add('preview-fallback');s.innerHTML='<span class="fallback-kicker">BOOK PREVIEW</span><strong></strong><span class="fallback-caption">Select Read Book to open</span>';s.querySelector('strong').textContent=title;}};
+  img.onerror=()=>{preview.classList.add('error');const st=preview.querySelector('.book-preview-status');if(st){st.textContent='';st.classList.add('preview-fallback');st.innerHTML='<span class="fallback-kicker">BOOK PREVIEW</span><strong></strong><span class="fallback-caption">Select Read Book to open</span>';st.querySelector('strong').textContent=title;}};
   preview.appendChild(img);
-  card.setAttribute('role','link');
-  card.setAttribute('tabindex','0');
-  card.setAttribute('aria-label','Open book: '+(card.querySelector('h3')?.textContent||'Book'));
-  card.addEventListener('click',event=>{
-   if(event.target.closest('a'))return;
-   window.open(url,'_blank','noopener,noreferrer');
-  });
-  card.addEventListener('keydown',event=>{
-   if(event.target!==card)return;
-   if(event.key==='Enter'||event.key===' '){event.preventDefault();window.open(url,'_blank','noopener,noreferrer');}
-  });
  });
 }
 

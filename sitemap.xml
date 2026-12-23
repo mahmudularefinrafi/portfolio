@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://mahmudularefinrafi.iam.bd/</loc>
-  </url>
+  <url><loc>https://mahmudularefinrafi.iam.bd/</loc></url>
+  <url><loc>https://mahmudularefinrafi.iam.bd/about.html</loc></url>
+  <url><loc>https://mahmudularefinrafi.iam.bd/skills.html</loc></url>
+  <url><loc>https://mahmudularefinrafi.iam.bd/education.html</loc></url>
+  <url><loc>https://mahmudularefinrafi.iam.bd/projects.html</loc></url>
+  <url><loc>https://mahmudularefinrafi.iam.bd/books.html</loc></url>
+  <url><loc>https://mahmudularefinrafi.iam.bd/contact.html</loc></url>
 </urlset>
