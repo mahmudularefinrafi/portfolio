@@ -35,7 +35,7 @@ grid.querySelectorAll('.project-card').forEach(card=>{
  const live=card.querySelector('a.project-link');
  const image=card.querySelector('.project-image');
  if(!image)return;
- if(!live){image.classList.add('book-demo-preview');return;}
+ if(!live||image.querySelector('.book-demo-art')){image.classList.add('book-demo-preview');return;}
  const url=live.href;
  const title=card.querySelector('h3')?.textContent?.trim()||'Project';
  image.className='project-image live-preview';
