@@ -7,36 +7,79 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#050c18;color:#e8eef7}
-header{position:sticky;top:0;z-index:10;background:rgba(5,12,24,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.1);padding:14px 18px}
-.wrap{max-width:980px;margin:0 auto;padding:18px}
-h1{font-size:20px;margin:0}.sub{color:#93a5bd;font-size:13px;margin-top:4px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-button,.btn{background:rgba(255,255,255,.06);color:#e8eef7;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px;text-decoration:none;display:inline-block}
-button:hover,.btn:hover{border-color:#3a86ff}
-.publish{background:linear-gradient(135deg,#3a86ff,#9b7cff);border:0;color:#fff;padding:11px 20px}
-.dirty{color:#ffcf7d;font-size:13px;font-weight:700}.clean{color:#7ee2a8;font-size:13px;font-weight:700}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.tabs button.active{background:#3a86ff;border-color:#3a86ff;color:#fff}
-.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;margin-bottom:14px}
-.card h3{margin:0 0 12px;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:680px){.grid{grid-template-columns:1fr}}
-label{display:block;font-size:12px;font-weight:700;color:#a9bcd4;margin-bottom:10px}
-input,textarea,select{width:100%;margin-top:5px;background:#0a1526;color:#e8eef7;border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:10px;font:inherit;font-size:14px}
-textarea{min-height:74px;resize:vertical}
-input[type=checkbox]{width:auto;margin-right:8px}input[type=color]{height:42px;padding:4px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,sans-serif;background:#070d18;color:#e8eef7;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(7,13,24,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.logo-mark{width:34px;height:34px;flex:none;border-radius:9px;background:linear-gradient(135deg,#3a86ff,#9b7cff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.topbar h1{font-size:16px;margin:0;font-weight:800;letter-spacing:.1px}
+.topbar .spacer{flex:1}
+.wrap{max-width:880px;margin:0 auto;padding:8px 20px 90px}
+.sub{color:#93a5bd;font-size:13px}
+button,.btn{background:transparent;color:#c7d4e6;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 13px;font-weight:600;cursor:pointer;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,color .15s,background .15s}
+button:hover,.btn:hover{border-color:rgba(255,255,255,.35);color:#fff}
+.publish{background:#3a86ff;border-color:#3a86ff;color:#fff;padding:9px 18px;font-weight:700}
+.publish:hover{background:#2f76e8;border-color:#2f76e8;color:#fff}
+.ghost{border-color:transparent;color:#93a5bd}
+.ghost:hover{border-color:rgba(255,255,255,.14)}
+.dirty,.clean{font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dirty{color:#ffcf7d}.clean{color:#7ee2a8}
+.dirty::before,.clean::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.tools{max-width:880px;margin:0 auto;padding:0 20px 10px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tools button,.tools .btn{border:0;color:#7d90ab;font-size:12px;padding:5px 9px}
+.tools button:hover,.tools .btn:hover{color:#fff;background:rgba(255,255,255,.05)}
+.tabs{display:flex;gap:2px;margin:14px 0 22px;border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;border-radius:0;padding:10px 13px;color:#93a5bd;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:#fff}
+.tabs button.active{color:#fff;border-bottom-color:#3a86ff}
+.card{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;margin-bottom:16px;background:rgba(255,255,255,.02)}
+.card h3,.list-title{margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a9bcd4}
+.card>strong{display:block;margin:20px 0 10px;font-size:13px;color:#e8eef7}
+.card>strong:first-of-type{margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.wrap{padding:8px 14px 90px}.topbar,.tools{padding-left:14px;padding-right:14px}}
+label{display:block;font-size:12px;font-weight:600;color:#93a5bd;margin-bottom:14px}
+input,textarea,select{width:100%;margin-top:6px;background:#0b1626;color:#e8eef7;border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:10px 12px;font:inherit;font-size:14px;outline:none;transition:border-color .15s}
+input:focus,textarea:focus,select:focus{border-color:#3a86ff}
+textarea{min-height:68px;resize:vertical;line-height:1.55}
+input[type=checkbox]{width:auto;margin:0 8px 0 0;accent-color:#3a86ff}
+input[type=color]{height:42px;padding:4px}
+.check-row{display:flex;align-items:center;font-size:13px;color:#c7d4e6}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.item-head strong{font-size:14px}
+.list-head{display:flex;align-items:center;gap:10px;margin:26px 0 10px}
+.list-head .list-title{margin:0;margin-right:auto}
+.list-head:first-child{margin-top:2px}
+.search{max-width:240px;margin:0}
+.search input{margin:0;padding:8px 12px;font-size:13px;border-radius:999px}
+.add-btn{color:#7db3ff;border-color:rgba(58,134,255,.4)}
+.add-btn:hover{border-color:#3a86ff;color:#fff;background:rgba(58,134,255,.12)}
+.item{border:1px solid rgba(255,255,255,.08);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,.02);overflow:hidden}
+.item.open{border-color:rgba(58,134,255,.45)}
+.item-row{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer}
+.item-row:hover{background:rgba(255,255,255,.03)}
+.item-num{color:#5f728e;font-size:12px;font-weight:700;min-width:20px;text-align:right}
+.item-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.item-meta{font-size:11px;font-weight:700;color:#93a5bd;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 9px;white-space:nowrap}
+@media(max-width:560px){.item-meta{display:none}}
+.icon-btn{border:0;padding:6px 8px;color:#93a5bd;font-size:13px;border-radius:7px}
+.icon-btn:hover{color:#fff;background:rgba(255,255,255,.07)}
+.icon-btn.edit{color:#7db3ff;font-weight:700}
+.icon-btn.danger:hover{color:#ff9c9c;background:rgba(255,120,120,.1)}
+.icon-btn:disabled{opacity:.25;cursor:default;background:none}
+.item-body{padding:18px 18px 6px;border-top:1px solid rgba(255,255,255,.07)}
+.empty{color:#7d90ab;font-size:13px;padding:16px;border:1px dashed rgba(255,255,255,.12);border-radius:12px;text-align:center;margin-bottom:8px}
 .small{padding:6px 10px;font-size:12px}.danger{color:#ff9c9c}
-#status{white-space:pre-wrap;font-size:13px;margin-top:12px;line-height:1.6}
+#status{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:50;max-width:min(92vw,560px);background:#12233d;color:#e8eef7;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 18px;font-size:13px;line-height:1.55;box-shadow:0 16px 44px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:pre-wrap}
+#status.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .note{color:#93a5bd;font-size:13px;line-height:1.7}
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .login-card{width:100%;max-width:420px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px 24px}
 .login-logo{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#3a86ff,#9b7cff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;margin-bottom:14px}
-.login-card h1{font-size:22px;margin-bottom:6px}
-.login-card .publish{width:100%;margin-top:12px}
-.login-card .btn{display:block;text-align:center;margin-top:10px}
+.login-card h1{font-size:22px;margin:0 0 6px}
+.login-card .publish{width:100%;margin-top:12px;justify-content:center}
+.login-card .btn{display:flex;justify-content:center;margin-top:10px}
 #loginStatus{white-space:pre-wrap;font-size:13px;margin-top:12px;line-height:1.6;color:#ff9c9c}
 #loginStatus.ok{color:#7ee2a8}
 [hidden]{display:none!important}
@@ -63,20 +106,23 @@ input[type=checkbox]{width:auto;margin-right:8px}input[type=color]{height:42px;p
 </div>
 </section>
 <div id="adminApp" hidden>
-<header><div style="max-width:980px;margin:0 auto">
-<h1>R. Portfolio Admin</h1>
-<div class="sub">Edit anything, then Publish. Visitors see changes in about 1 minute. Draft auto-saves in this browser.</div>
-<div class="bar">
+<header>
+<div class="topbar">
+<div class="logo-mark">R.</div>
+<h1>Portfolio Admin</h1>
+<span id="dirtyState" class="clean">Saved</span>
+<div class="spacer"></div>
+<a class="btn ghost" href="index.html" target="_blank" rel="noopener">View site</a>
 <button class="publish" id="publishBtn">Publish</button>
-<a class="btn" href="index.html" target="_blank" rel="noopener">View site</a>
+<button class="ghost" id="logoutBtn">Logout</button>
+</div>
+<div class="tools">
 <button id="exportBtn">Export JSON</button>
 <label class="btn" style="margin:0">Import JSON<input type="file" id="importFile" accept=".json" hidden></label>
 <button id="resetBtn">Reset draft</button>
-<button id="logoutBtn">Logout</button>
-<span id="dirtyState" class="clean">Saved</span>
 </div>
+</header>
 <div id="status" aria-live="polite"></div>
-</div></header>
 <main class="wrap">
 <nav class="tabs" id="tabs"></nav>
 <section id="panel"></section>
@@ -85,12 +131,12 @@ input[type=checkbox]{width:auto;margin-right:8px}input[type=color]{height:42px;p
 <script>
 'use strict';
 const REPO='mahmudularefinrafi/portfolio',FILE='content.json';
-let data=null,tab='Hero',dirty=false,sessionToken=null;
+let data=null,tab='Hero',dirty=false,sessionToken=null,openKey=null,projectSearch='',statusTimer=null;
 const $=s=>document.querySelector(s);
 function markDirty(){dirty=true;$('#dirtyState').textContent='Unsaved changes';$('#dirtyState').className='dirty';
  try{localStorage.setItem('portfolio-admin-draft',JSON.stringify(data));}catch(e){}}
 function markClean(msg){dirty=false;$('#dirtyState').textContent=msg||'Saved';$('#dirtyState').className='clean';}
-function status(msg){const e=$('#status');if(e)e.textContent=msg;}
+function status(msg){const e=$('#status');if(!e)return;e.textContent=msg||'';e.classList.toggle('show',!!msg);clearTimeout(statusTimer);if(msg)statusTimer=setTimeout(()=>e.classList.remove('show'),7000);}
 function loginStatus(msg,ok){const e=$('#loginStatus');e.textContent=msg||'';e.className=ok?'ok':'';}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function field(label,obj,key,opts={}){
@@ -99,28 +145,53 @@ function field(label,obj,key,opts={}){
  if(opts.type==='textarea'){input=el('textarea');}
  else if(opts.type==='select'){input=el('select');(opts.options||[]).forEach(o=>{const op=el('option',null,o[1]);op.value=o[0];input.appendChild(op);});}
  else{input=el('input');input.type=opts.type||'text';}
- if(opts.type==='checkbox'){input.checked=!!obj[key];input.addEventListener('change',()=>{obj[key]=input.checked;markDirty();});wrap.prepend(input);return wrap;}
+ if(opts.type==='checkbox'){wrap.className='check-row';input.checked=!!obj[key];input.addEventListener('change',()=>{obj[key]=input.checked;markDirty();});wrap.prepend(input);return wrap;}
  input.value=obj[key]??'';
  input.addEventListener('input',()=>{obj[key]=opts.number?input.value:input.value;markDirty();});
  wrap.appendChild(input);return wrap;
 }
-function biFields(parent,obj,enKey,bnKey,label){
- const g=el('div','grid');g.append(field(label+' (EN)',obj,enKey),field(label+' (BN)',obj,bnKey));parent.appendChild(g);
+function biFields(parent,obj,enKey,bnKey,label,opts){
+ const g=el('div','grid');g.append(field(label+' (EN)',obj,enKey,opts),field(label+' (BN)',obj,bnKey,opts));parent.appendChild(g);
 }
-function listEditor(parent,title,arr,renderItem,blank,addLabel){
- const head=el('div','row');const h=el('h3',null,title);h.style.marginRight='auto';head.appendChild(h);
- const add=el('button','small',addLabel||'+ Add');add.onclick=()=>{arr.push(blank());markDirty();render();};head.appendChild(add);parent.appendChild(head);
+function listEditor(parent,title,arr,renderItem,blank,addLabel,opts={}){
+ const key=i=>title.replace(/\(\d+\)/,'').trim()+'|'+i;
+ const addItem=()=>{arr.push(blank());openKey=key(arr.length-1);projectSearch='';markDirty();render();};
+ const head=el('div','list-head');
+ head.appendChild(el('h3','list-title',title));
+ if(opts.search){
+  const sw=el('label','search');const si=el('input');si.type='search';si.placeholder='Search...';si.value=projectSearch;
+  si.addEventListener('input',()=>{projectSearch=si.value;render();const n=document.querySelector('.search input');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}});
+  sw.appendChild(si);head.appendChild(sw);
+ }
+ const add=el('button','small add-btn',addLabel||'+ Add');add.onclick=addItem;head.appendChild(add);
+ parent.appendChild(head);
+ const q=opts.search?projectSearch.trim().toLowerCase():'';
+ let shown=0;
  arr.forEach((item,i)=>{
-  const card=el('div','card');
-  const ih=el('div','item-head');
-  ih.appendChild(el('strong',null,(item.titleEn||item.title||item.name||title)+' '+(i+1)));
-  const btns=el('div','row');
-  const up=el('button','small','Up');up.onclick=()=>{if(i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];markDirty();render();}};
-  const down=el('button','small','Down');down.onclick=()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];markDirty();render();}};
-  const del=el('button','small danger','Delete');del.onclick=()=>{if(confirm('Delete this item?')){arr.splice(i,1);markDirty();render();}};
-  btns.append(up,down,del);ih.appendChild(btns);card.appendChild(ih);
-  renderItem(card,item,i);parent.appendChild(card);
+  const name=item.titleEn||item.title||item.name||(opts.name?opts.name(item,i):'')||title;
+  if(q&&!(name+' '+(item.category||'')+' '+(item.titleBn||'')).toLowerCase().includes(q))return;
+  shown++;
+  const isOpen=openKey===key(i);
+  const box=el('div','item'+(isOpen?' open':''));
+  const row=el('div','item-row');
+  row.appendChild(el('span','item-num',String(i+1)));
+  row.appendChild(el('span','item-name',name));
+  const meta=opts.meta?opts.meta(item,i):'';
+  if(meta)row.appendChild(el('span','item-meta',meta));
+  const mk=(label,cls,fn,disabled)=>{const b=el('button','icon-btn '+cls,label);b.disabled=!!disabled;b.onclick=e=>{e.stopPropagation();fn();};return b;};
+  row.append(
+   mk('↑','',()=>{if(i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];if(isOpen)openKey=key(i-1);markDirty();render();}},i===0),
+   mk('↓','',()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];if(isOpen)openKey=key(i+1);markDirty();render();}},i===arr.length-1),
+   mk(isOpen?'Close':'Edit','edit',()=>{openKey=isOpen?null:key(i);render();}),
+   mk('Delete','danger',()=>{if(confirm('Delete "'+name+'"?')){arr.splice(i,1);openKey=null;markDirty();render();}})
+  );
+  row.onclick=()=>{openKey=isOpen?null:key(i);render();};
+  box.appendChild(row);
+  if(isOpen){const body=el('div','item-body');renderItem(body,item,i);box.appendChild(body);}
+  parent.appendChild(box);
  });
+ if(!shown)parent.appendChild(el('div','empty',q?'No items match your search.':'Nothing here yet.'));
+ if(arr.length>8&&!q){const b=el('div','row');b.style.marginTop='10px';const add2=el('button','small add-btn',addLabel||'+ Add');add2.onclick=addItem;b.appendChild(add2);parent.appendChild(b);}
 }
 function linesField(label,obj,key){
  const wrap=el('label',null,label);const ta=el('textarea');
@@ -136,12 +207,12 @@ Hero(p){
  biFields(c,data.hero,'helloEn','helloBn','Hello line');
  c.appendChild(field('Name',data.hero,'name'));
  biFields(c,data.hero,'roleEn','roleBn','Role line');
- biFields(c,data.hero,'taglineEn','taglineBn','Tagline');
+ biFields(c,data.hero,'taglineEn','taglineBn','Tagline',{type:'textarea'});
  p.appendChild(c);
- listEditor(p,'Hero buttons',data.hero.buttons,(card,b)=>{biFields(card,b,'labelEn','labelBn','Label');card.appendChild(field('Link',b,'link'));},()=>({labelEn:'Button',labelBn:'বাটন',link:'#'}),'+ Add button');
- listEditor(p,'Stats',data.stats,(card,s)=>{card.appendChild(field('Number',s,'number'));biFields(card,s,'labelEn','labelBn','Label');},()=>({number:'0',labelEn:'Label',labelBn:'লেবেল'}),'+ Add stat');
- listEditor(p,'Featured projects (home)',data.featured,(card,f)=>{card.appendChild(field('Title',f,'title'));card.appendChild(field('Tag',f,'tag'));biFields(card,f,'descEn','descBn','Description');card.appendChild(field('Link',f,'link'));},()=>({title:'New Project',tag:'WEB APP',descEn:'',descBn:'',link:''}),'+ Add featured');
- listEditor(p,'Destination cards (home)',data.destination,(card,d)=>{biFields(card,d,'titleEn','titleBn','Title');biFields(card,d,'descEn','descBn','Description');card.appendChild(field('Link',d,'link'));biFields(card,d,'ctaEn','ctaBn','Button text');},()=>({titleEn:'New Card',titleBn:'নতুন কার্ড',descEn:'',descBn:'',link:'index.html',ctaEn:'Learn more ↗',ctaBn:'দেখুন ↗'}),'+ Add card');
+ listEditor(p,'Hero buttons',data.hero.buttons,(card,b)=>{biFields(card,b,'labelEn','labelBn','Label');card.appendChild(field('Link',b,'link'));},()=>({labelEn:'Button',labelBn:'বাটন',link:'#'}),'+ Add button',{name:b=>b.labelEn,meta:b=>b.link});
+ listEditor(p,'Stats',data.stats,(card,s)=>{card.appendChild(field('Number',s,'number'));biFields(card,s,'labelEn','labelBn','Label');},()=>({number:'0',labelEn:'Label',labelBn:'লেবেল'}),'+ Add stat',{name:s=>s.labelEn,meta:s=>s.number});
+ listEditor(p,'Featured projects (home)',data.featured,(card,f)=>{card.appendChild(field('Title',f,'title'));card.appendChild(field('Tag',f,'tag'));biFields(card,f,'descEn','descBn','Description',{type:'textarea'});card.appendChild(field('Link',f,'link'));},()=>({title:'New Project',tag:'WEB APP',descEn:'',descBn:'',link:''}),'+ Add featured',{meta:f=>f.tag});
+ listEditor(p,'Destination cards (home)',data.destination,(card,d)=>{biFields(card,d,'titleEn','titleBn','Title');biFields(card,d,'descEn','descBn','Description',{type:'textarea'});card.appendChild(field('Link',d,'link'));biFields(card,d,'ctaEn','ctaBn','Button text');},()=>({titleEn:'New Card',titleBn:'নতুন কার্ড',descEn:'',descBn:'',link:'index.html',ctaEn:'Learn more ↗',ctaBn:'দেখুন ↗'}),'+ Add card',{meta:d=>d.link});
  const hd=el('div','card');hd.appendChild(el('h3',null,'Section headings (home)'));
  ['featured','destination'].forEach(k=>{hd.appendChild(el('strong',null,k));biFields(hd,data.headings[k],'kickerEn','kickerBn','Kicker');biFields(hd,data.headings[k],'titleEn','titleBn','Title');biFields(hd,data.headings[k],'subtitleEn','subtitleBn','Subtitle');});
  p.appendChild(hd);
@@ -149,7 +220,7 @@ Hero(p){
 Projects(p){
  listEditor(p,'Projects ('+data.projects.length+')',data.projects,(card,pr)=>{
   biFields(card,pr,'titleEn','titleBn','Title');
-  biFields(card,pr,'descEn','descBn','Description');
+  biFields(card,pr,'descEn','descBn','Description',{type:'textarea'});
   const g=el('div','grid');
   g.appendChild(field('Category',pr,'category',{type:'select',options:[['web-apps','Web Apps'],['community','Community'],['tools','Tools'],['books','Books']]}));
   g.appendChild(field('Preview type',pr,'preview',{type:'select',options:[['screenshot','Screenshot'],['minimal-book','Minimal book cover']]}));
@@ -160,46 +231,46 @@ Projects(p){
   card.appendChild(field('Link',pr,'link'));
   card.appendChild(field('Book cover title (minimal-book only)',pr,'bookTitle'));
   card.appendChild(field('Gradient class (screenshot fallback)',pr,'gradient'));
- },()=>({id:'project-'+Date.now(),titleEn:'New Project',titleBn:'নতুন প্রজেক্ট',descEn:'',descBn:'',category:'web-apps',tags:[],link:'',preview:'screenshot',bookTitle:'',gradient:'gradient-budget',github:''}),'+ Add project');
+ },()=>({id:'project-'+Date.now(),titleEn:'New Project',titleBn:'নতুন প্রজেক্ট',descEn:'',descBn:'',category:'web-apps',tags:[],link:'',preview:'screenshot',bookTitle:'',gradient:'gradient-budget',github:''}),'+ Add project',{search:true,meta:pr=>({'web-apps':'Web Apps','community':'Community','tools':'Tools','books':'Books'}[pr.category]||pr.category||'')});
 },
 Books(p){
  listEditor(p,'Books ('+data.books.length+')',data.books,(card,b)=>{
   card.appendChild(field('Title',b,'title'));
   card.appendChild(field('Status',b,'status',{type:'select',options:[['available','Available to Read'],['coming-soon','Coming Soon']]}));
-  biFields(card,b,'descEn','descBn','Description');
+  biFields(card,b,'descEn','descBn','Description',{type:'textarea'});
   card.appendChild(field('Read link (empty = no link)',b,'link'));
   biFields(card,b,'badgeEn','badgeBn','Cover badge');
   const g=el('div','grid');g.append(field('Cover kicker',b,'kicker'),field('Cover subtitle',b,'subtitle'));card.appendChild(g);
   card.appendChild(field('Cover title',b,'coverTitle'));
   card.appendChild(field('Cover class',b,'coverClass'));
   biFields(card,b,'buttonEn','buttonBn','Button label');
- },()=>({title:'নতুন বই',status:'coming-soon',descEn:'',descBn:'',link:'',badgeEn:'COMING SOON',badgeBn:'শীঘ্রই আসছে',kicker:'ডেমো প্রিভিউ',subtitle:'',coverClass:'cover-faith',buttonEn:'Coming Soon',buttonBn:'শীঘ্রই আসছে',coverTitle:'নতুন বই'}),'+ Add book');
+ },()=>({title:'নতুন বই',status:'coming-soon',descEn:'',descBn:'',link:'',badgeEn:'COMING SOON',badgeBn:'শীঘ্রই আসছে',kicker:'ডেমো প্রিভিউ',subtitle:'',coverClass:'cover-faith',buttonEn:'Coming Soon',buttonBn:'শীঘ্রই আসছে',coverTitle:'নতুন বই'}),'+ Add book',{meta:b=>b.status==='available'?'Read online':'Coming soon'});
 },
 Skills(p){
  listEditor(p,'Skill cards',data.skills,(card,s)=>{biFields(card,s,'titleEn','titleBn','Card title');card.appendChild(linesField('Items, one per line: EN | BN',s,'items'));},
- ()=>({titleEn:'New Skill',titleBn:'নতুন দক্ষতা',items:[{en:'Item',bn:'আইটেম'}]}),'+ Add skill card');
+ ()=>({titleEn:'New Skill',titleBn:'নতুন দক্ষতা',items:[{en:'Item',bn:'আইটেম'}]}),'+ Add skill card',{meta:s=>(s.items||[]).length+' items'});
 },
 Education(p){
  listEditor(p,'Education',data.education,(card,e)=>{
   biFields(card,e,'badgeEn','badgeBn','Badge / period');
   biFields(card,e,'titleEn','titleBn','Title');
   biFields(card,e,'institutionEn','institutionBn','Institution');
-  biFields(card,e,'descEn','descBn','Description');
+  biFields(card,e,'descEn','descBn','Description',{type:'textarea'});
   card.appendChild(linesField('Tags, one per line: EN | BN',e,'tags'));
- },()=>({badgeEn:'',badgeBn:'',titleEn:'New Education',titleBn:'',institutionEn:'',institutionBn:'',descEn:'',descBn:'',tags:[]}),'+ Add education');
+ },()=>({badgeEn:'',badgeBn:'',titleEn:'New Education',titleBn:'',institutionEn:'',institutionBn:'',descEn:'',descBn:'',tags:[]}),'+ Add education',{meta:e=>e.badgeEn});
 },
 About(p){
  listEditor(p,'About paragraphs',data.about.paragraphs,(card,para)=>{
   const g=el('div','grid');
   const mk=(label,key)=>{const w=el('label',null,label);const ta=el('textarea');ta.value=para[key]||'';ta.addEventListener('input',()=>{para[key]=ta.value;markDirty();});w.appendChild(ta);return w;};
   g.append(mk('Paragraph (EN)','en'),mk('Paragraph (BN)','bn'));card.appendChild(g);
- },()=>({en:'',bn:''}),'+ Add paragraph');
+ },()=>({en:'',bn:''}),'+ Add paragraph',{name:para=>(para.en||para.bn||'Paragraph').slice(0,60)});
  listEditor(p,'About facts',data.about.facts,(card,f)=>{biFields(card,f,'labelEn','labelBn','Label');biFields(card,f,'valueEn','valueBn','Value');},
- ()=>({labelEn:'Label',labelBn:'লেবেল',valueEn:'Value',valueBn:'মান'}),'+ Add fact');
+ ()=>({labelEn:'Label',labelBn:'লেবেল',valueEn:'Value',valueBn:'মান'}),'+ Add fact',{name:f=>f.labelEn,meta:f=>f.valueEn});
 },
 'Contact & Site'(p){
  const c=el('div','card');c.appendChild(el('h3',null,'Contact & social'));
- biFields(c,data.contact,'introEn','introBn','Contact intro');
+ biFields(c,data.contact,'introEn','introBn','Contact intro',{type:'textarea'});
  ['email','github','linkedin','instagram','facebook'].forEach(k=>c.appendChild(field(k[0].toUpperCase()+k.slice(1),data.contact,k)));
  p.appendChild(c);
  const f=el('div','card');f.appendChild(el('h3',null,'Footer'));
@@ -237,11 +308,11 @@ About(p){
 };
 function render(){
  const tabs=$('#tabs');tabs.innerHTML='';
- Object.keys(TABS).forEach(name=>{const b=el('button',name===tab?'active':'',name);b.onclick=()=>{tab=name;render();};tabs.appendChild(b);});
+ Object.keys(TABS).forEach(name=>{const b=el('button',name===tab?'active':'',name);b.onclick=()=>{tab=name;openKey=null;render();};tabs.appendChild(b);});
  const panel=$('#panel');panel.innerHTML='';TABS[tab](panel);
 }
 function showLogin(){
- sessionToken=null;data=null;
+ sessionToken=null;data=null;openKey=null;projectSearch='';
  $('#tabs').innerHTML='';$('#panel').innerHTML='';
  $('#adminApp').hidden=true;$('#loginScreen').hidden=false;
  const saved=!!localStorage.getItem('portfolio-admin-token');
